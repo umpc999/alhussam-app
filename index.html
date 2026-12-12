@@ -145,21 +145,137 @@ input,select{width:100%;padding:12px;margin:6px 0 12px;background:#0b0f19;border
 </div></div>
 
 <script>
-const API='https://supabase.co';
-const KEY='sb_publishable_sKcKI31nvSaB3NY8Tu1TZQ_TKaQNTWN';
-const HDR={'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=representation'};
-let user='',prods=[],cart=[];
-async function api(p,m='GET',b=null){const o={method:m,headers:HDR};if(b)o.body=JSON.stringify(b);const r=await fetch(API+p,o);if(!r.ok)throw new Error(await r.text());return r.json()}
-function tab(x){document.getElementById('f1').classList.toggle('hidden',x!==1);document.getElementById('f2').classList.toggle('hidden',x!==2);document.getElementById('t1').classList.toggle('active',x===1);document.getElementById('t2').classList.toggle('active',x===2)}
-async function regTech(e){e.preventDefault();const b=document.getElementById('rbtn');b.innerText='جاري الفحص والحفظ... 🤖';try{const u=document.getElementById('ru').value.trim(),p=document.getElementById('rp').value.trim(),em=document.getElementById('re').value.trim(),pw=document.getElementById('rpw').value;await api('/technicians','POST',{username:u,phone:p,email:em,password:pw,shop_photo:'verified'});startApp(u,false)}catch(err){alert('اسم المستخدم مسجل مسبقاً أو حدث خطأ');b.innerText='تفعيل الحساب بالذكاء الاصطناعي 🤖'}}
-async function logTech(e){e.preventDefault();const u=document.getElementById('lu').value.trim(),p=document.getElementById('lpw').value;if(u==='admin'&&p==='1234'){startApp('المدير العام',true);return}try{const d=await api('/technicians?username=eq.'+encodeURIComponent(u)+'&password=eq.'+encodeURIComponent(p));if(!d||!d.length){alert('❌ خطأ في اليوزر أو كلمة المرور');return}startApp(d[0].username,false)}catch(err){alert('خطأ بالاتصال')}}
-async function startApp(u,adm){user=u;document.getElementById('dname').innerText=u;if(adm)document.getElementById('abtn').classList.remove('hidden');document.getElementById('auth').classList.add('hidden');document.getElementById('store').classList.remove('hidden');await getProds();if(adm)loadAdmin()}
-async function getProds(){prods=await api('/products?order=id.desc');render(prods)}
-function render(l){document.getElementById('plist').innerHTML=l.map(x=>`<div class="prod"><div class="pimg">${x.icon||'📱'}</div><button class="add" onclick="add(${x.id})">إضافة للسلة</button><div style="font-weight:bold;font-size:13px;direction:ltr">${x.name}</div><div style="color:#ea580c;font-weight:900;font-size:14px">${Number(x.price).toLocaleString()} د.ع</div></div>`).join('')}
-function filt(c){document.getElementById('ptitle').innerText=c==='الكل'?'المنتجات المتوفرة':'قسم: '+c;render(c==='الكل'?prods:prods.filter(x=>x.category===c))}
-function filtB(b){document.getElementById('ptitle').innerText='ماركة: '+b;render(prods.filter(x=>x.brand===b))}
-function add(id){cart.push(prods.find(x=>x.id===id));document.getElementById('cnt').innerText=cart.length}
-function openM(id){document.getElementById(id).classList.remove('hidden');if(id==='m-cart'){let t=0;document.getElementById('citems').innerHTML=cart.length?cart.map(c=>{t+=Number(c.price);return`<div style="padding:6px 0;border-bottom:1px solid #eee">${c.name} - <b>${Number(c.price).toLocaleString()} د.ع</b></div>`}).join(''):'السلة فارغة';document.getElementById('tot').innerText=t.toLocaleString()}if(id==='m-search')doSearch()}
-function closeM(){document.querySelectorAll('.modal').forEach(m=>m.classList.add('hidden'))}
-async function orderNow(){if(!cart.length)return alert('السلة فارغة!');const total=cart.reduce((s,i)=>s+Number(i.price),0),items=cart.map(i=>i.name).join(' + '),payment_method=document.querySelector('input[name="pay"]:checked').value;await api('/orders','POST',{tech_username:user,items,total,payment_method});cart=[];document.getElementById('cnt').innerText='0';closeM();alert('✅ تم تسجيل طلبك بالسيرفر بنجاح!')}
-async function loadOrds(){openM('m-orders');const d=await api('/orders?tech_username=eq.'+encodeURIComponent(user)+'&order=id.desc');document.getElementById('olist').innerHTML=(d&&d.length)?d.map(o=>`<div style="padding:10px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:8px"><b>طلب #${o.id}</b> (${o.status})<br>${o.items}<br><b style="color:#ea580c">${Number(o.total).toLocaleString()} د.ع</b></div>`).join(''):'لا توجد طلبات.'}
+const API = 'https://' + 'rhjxfiiophqzdyiyenmt' + '.supabase.co/rest/v1';
+const KEY = 'sb_publishable_sKcKI31nvSaB3NY8Tu1TZQ_TKaQNTWN';
+const HDR = {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation'};
+let user = '', prods = [], cart = [];
+
+async function api(p, m='GET', b=null) {
+  const o = {method: m, headers: HDR};
+  if (b) o.body = JSON.stringify(b);
+  const r = await fetch(API + p, o);
+  if (!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+
+function tab(x) {
+  document.getElementById('f1').classList.toggle('hidden', x !== 1);
+  document.getElementById('f2').classList.toggle('hidden', x !== 2);
+  document.getElementById('t1').classList.toggle('active', x === 1);
+  document.getElementById('t2').classList.toggle('active', x === 2);
+}
+
+async function regTech(e) {
+  e.preventDefault();
+  const b = document.getElementById('rbtn');
+  b.innerText = 'جاري الفحص والحفظ... 🤖';
+  try {
+    const u = document.getElementById('ru').value.trim();
+    const p = document.getElementById('rp').value.trim();
+    const em = document.getElementById('re').value.trim();
+    const pw = document.getElementById('rpw').value;
+    await api('/technicians', 'POST', {username: u, phone: p, email: em, password: pw, shop_photo: 'verified'});
+    startApp(u, false);
+  } catch (err) {
+    alert('اسم المستخدم مسجل مسبقاً أو حدث خطأ');
+    b.innerText = 'تفعيل الحساب بالذكاء الاصطناعي 🤖';
+  }
+}
+
+async function logTech(e) {
+  e.preventDefault();
+  const u = document.getElementById('lu').value.trim();
+  const p = document.getElementById('lpw').value;
+  if (u === 'admin' && p === '1234') { startApp('المدير العام', true); return; }
+  try {
+    const d = await api('/technicians?username=eq.' + encodeURIComponent(u) + '&password=eq.' + encodeURIComponent(p));
+    if (!d || !d.length) { alert('❌ خطأ في اليوزر أو كلمة المرور'); return; }
+    startApp(d[0].username, false);
+  } catch (err) { alert('خطأ بالاتصال بالسيرفر'); }
+}
+
+async function startApp(u, adm) {
+  user = u;
+  document.getElementById('dname').innerText = u;
+  if (adm) document.getElementById('abtn').classList.remove('hidden');
+  document.getElementById('auth').classList.add('hidden');
+  document.getElementById('store').classList.remove('hidden');
+  await getProds();
+  if (adm) loadAdmin();
+}
+
+async function getProds() {
+  prods = await api('/products?order=id.desc');
+  render(prods);
+}
+
+function render(l) {
+  document.getElementById('plist').innerHTML = l.map(x => `<div class="prod"><div class="pimg">${x.icon || '📱'}</div><button class="add" onclick="add(${x.id})">إضافة للسلة</button><div style="font-weight:bold;font-size:13px;direction:ltr">${x.name}</div><div style="color:#ea580c;font-weight:900;font-size:14px">${Number(x.price).toLocaleString()} د.ع</div></div>`).join('');
+}
+
+function filt(c) { document.getElementById('ptitle').innerText = c === 'الكل' ? 'المنتجات المتوفرة' : 'قسم: ' + c; render(c === 'الكل' ? prods : prods.filter(x => x.category === c)); }
+function filtB(b) { document.getElementById('ptitle').innerText = 'ماركة: ' + b; render(prods.filter(x => x.brand === b)); }
+function add(id) { cart.push(prods.find(x => x.id === id)); document.getElementById('cnt').innerText = cart.length; }
+
+function openM(id) {
+  document.getElementById(id).classList.remove('hidden');
+  if (id === 'm-cart') {
+    let t = 0;
+    document.getElementById('citems').innerHTML = cart.length ? cart.map(c => { t += Number(c.price); return `<div style="padding:6px 0;border-bottom:1px solid #eee">${c.name} - <b>${Number(c.price).toLocaleString()} د.ع</b></div>`; }).join('') : 'السلة فارغة';
+    document.getElementById('tot').innerText = t.toLocaleString();
+  }
+  if (id === 'm-search') doSearch();
+}
+
+function closeM() { document.querySelectorAll('.modal').forEach(m => m.classList.add('hidden')); }
+
+async function orderNow() {
+  if (!cart.length) return alert('السلة فارغة!');
+  const total = cart.reduce((s, i) => s + Number(i.price), 0);
+  const items = cart.map(i => i.name).join(' + ');
+  const payment_method = document.querySelector('input[name="pay"]:checked').value;
+  await api('/orders', 'POST', {tech_username: user, items, total, payment_method});
+  cart = [];
+  document.getElementById('cnt').innerText = '0';
+  closeM();
+  alert('✅ تم تسجيل طلبك بالسيرفر بنجاح!');
+}
+
+async function loadOrds() {
+  openM('m-orders');
+  const d = await api('/orders?tech_username=eq.' + encodeURIComponent(user) + '&order=id.desc');
+  document.getElementById('olist').innerHTML = (d && d.length) ? d.map(o => `<div style="padding:10px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:8px"><b>طلب #${o.id}</b> (${o.status})<br>${o.items}<br><b style="color:#ea580c">${Number(o.total).toLocaleString()} د.ع</b></div>`).join('') : 'لا توجد طلبات.';
+}
+
+function doSearch() {
+  const q = document.getElementById('sin').value.toLowerCase();
+  const r = prods.filter(x => x.name.toLowerCase().includes(q));
+  document.getElementById('sres').innerHTML = r.length ? r.map(x => `<div style="padding:8px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between"><span>${x.name}</span><button onclick="add(${x.id});closeM()" style="background:#f97316;color:#fff;border:none;padding:4px 10px;border-radius:6px">+ سلة</button></div>`).join('') : `<div style="text-align:center;padding:15px"><p>لم يتم العثور على نتائج</p><button class="btn" style="margin-top:10px" onclick="closeM();openM('m-req')">اطلبها إلنا من الوكالات 🔔</button></div>`;
+}
+
+async function sendReq() {
+  const part_name = document.getElementById('reqin').value.trim();
+  if (!part_name) return alert('اكتب اسم القطعة');
+  await api('/special_requests', 'POST', {tech_username: user, part_name});
+  closeM();
+  alert('🔔 تم إرسال الطلب للوكالات!');
+}
+
+async function addProdAdmin() {
+  const name = document.getElementById('apn').value.trim();
+  const price = document.getElementById('app').value;
+  const category = document.getElementById('apc').value;
+  if (!name || !price) return alert('املأ الاسم والسعر');
+  await api('/products', 'POST', {name, price: Number(price), category, brand: 'ORIGINAL', icon: '📦'});
+  alert('✅ تم نشر المنتج!');
+  await getProds();
+}
+
+async function loadAdmin() {
+  const o = await api('/orders?order=id.desc');
+  const r = await api('/special_requests?order=id.desc');
+  document.getElementById('adata').innerHTML = `<b>📦 الطلبات (${o.length}):</b><br>${o.map(x => `• ${x.tech_username}: ${x.items} (${x.total} د.ع)`).join('<br>')}<br><br><b>🔔 طلبات الوكالات (${r.length}):</b><br>${r.map(x => `• ${x.tech_username}: ${x.part_name}`).join('<br>')}`;
+}
+</script>
+</body>
+</html>
