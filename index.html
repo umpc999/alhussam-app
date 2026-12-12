@@ -6,175 +6,155 @@
 <title>شركة الحسام للاتصالات العامة</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-body{background:#0b0f19;color:#fff;line-height:1.6}
-.container{max-width:480px;margin:0 auto;padding:20px}
+body{background:#f3f4f6;color:#111827;line-height:1.5;padding-bottom:80px}
 .hidden{display:none!important}
+
+/* شاشة الدخول (داكنة فخمة حسب اللوجو) */
+#auth-screen{background:#0b0f19;color:#fff;min-height:100vh;padding:20px;max-width:480px;margin:0 auto}
 .logo-box{text-align:center;margin-bottom:20px}
-.logo-circle{width:115px;height:115px;margin:0 auto 10px;border-radius:50%;border:3px solid #f97316;overflow:hidden;background:#111827;box-shadow:0 0 25px rgba(249,115,22,0.35)}
+.logo-circle{width:110px;height:110px;margin:0 auto 10px;border-radius:50%;border:3px solid #f97316;overflow:hidden;background:#111827;box-shadow:0 0 25px rgba(249,115,22,0.35)}
 .logo-circle img{width:100%;height:100%;object-fit:cover}
-h1{font-size:24px;font-weight:900}
-.subtitle{font-size:13px;color:#9ca3af}
-.orange{color:#f97316}
 .tabs{display:flex;background:#111827;padding:5px;border-radius:12px;margin-bottom:18px;border:1px solid #1f2937}
-.tab-btn{flex:1;padding:10px;border:none;background:transparent;color:#9ca3af;font-weight:bold;border-radius:8px;cursor:pointer;font-size:14px}
+.tab-btn{flex:1;padding:10px;border:none;background:transparent;color:#9ca3af;font-weight:bold;border-radius:8px;cursor:pointer}
 .tab-btn.active{background:#f97316;color:#fff}
-.card{background:#111827;padding:20px;border-radius:16px;border:1px solid #1f2937;box-shadow:0 10px 25px rgba(0,0,0,0.5)}
+.auth-card{background:#111827;padding:20px;border-radius:16px;border:1px solid #1f2937}
 .form-group{margin-bottom:14px}
-label{display:block;font-size:12px;color:#9ca3af;margin-bottom:5px}
-input[type="text"],input[type="tel"],input[type="email"],input[type="password"]{width:100%;padding:12px;background:#0b0f19;border:1px solid #374151;border-radius:10px;color:#fff;font-size:14px;outline:none}
-input:focus{border-color:#f97316}
-.upload-box{border:2px dashed #374151;border-radius:12px;padding:18px;text-align:center;cursor:pointer;position:relative;background:#0b0f19}
+.form-group label{display:block;font-size:12px;color:#9ca3af;margin-bottom:5px}
+.auth-input{width:100%;padding:12px;background:#0b0f19;border:1px solid #374151;border-radius:10px;color:#fff;font-size:14px;outline:none}
+.upload-box{border:2px dashed #374151;border-radius:12px;padding:15px;text-align:center;position:relative;background:#0b0f19}
 .upload-box input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
-#preview-img{max-height:120px;border-radius:8px;margin-top:8px}
-.checkbox-group{display:flex;align-items:center;gap:10px;background:#0b0f19;padding:12px;border-radius:10px;margin-bottom:15px;font-size:12px;color:#d1d5db}
-.btn-primary{width:100%;padding:14px;background:#f97316;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:bold;cursor:pointer;box-shadow:0 4px 15px rgba(249,115,22,0.4)}
-.loader{width:45px;height:45px;border:4px solid #f97316;border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 15px}
-@keyframes spin{to{transform:rotate(360deg)}}
-.header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#111827;border-bottom:1px solid #1f2937;position:sticky;top:0;z-index:10}
-.header-info{display:flex;align-items:center;gap:10px}
-.mini-logo{width:38px;height:38px;border-radius:50%;border:1.5px solid #f97316;object-fit:cover}
-.badge{font-size:11px;color:#4ade80}
-.cart-btn{background:#0b0f19;border:1px solid #374151;color:#fff;padding:8px 12px;border-radius:10px;position:relative;font-size:18px}
-.cart-count{position:absolute;top:-5px;right:-5px;background:#f97316;color:#fff;font-size:11px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold}
-.ai-banner{background:linear-gradient(135deg,rgba(249,115,22,0.2),#111827);border:1px solid rgba(249,115,22,0.5);padding:15px;border-radius:14px;margin:15px 0;display:flex;justify-content:space-between;align-items:center}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
-.cat-card{background:#111827;border:1px solid #1f2937;padding:18px 12px;border-radius:14px;text-align:center;cursor:pointer}
-.cat-card:hover{border-color:#f97316}
-.cat-icon{font-size:28px;display:block;margin-bottom:6px}
-.cat-title{font-size:14px;font-weight:bold}
-.cat-sub{font-size:11px;color:#9ca3af}
-.special-order{background:#111827;border:1px dashed #4b5563;padding:15px;border-radius:14px;text-align:center;margin-top:20px}
-.btn-outline{width:100%;padding:12px;background:#1f2937;color:#f97316;border:1px solid #f97316;border-radius:10px;font-weight:bold;font-size:13px;margin-top:10px;cursor:pointer}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:#111827;border-top:1px solid #1f2937;display:flex;justify-content:space-around;padding:10px 0}
-.nav-item{background:none;border:none;color:#9ca3af;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
-.nav-item.active{color:#f97316;font-weight:bold}
+.btn-orange{width:100%;padding:14px;background:#f97316;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:bold;cursor:pointer}
+
+/* واجهة المتجر الاحترافية */
+.app-wrap{max-width:480px;margin:0 auto;background:#f8fafc;min-height:100vh}
+.top-header{background:linear-gradient(135deg,#0f172a 0%,#1e293b 65%,#ea580c 140%);color:#fff;padding:18px 16px 28px;border-bottom-left-radius:24px;border-bottom-right-radius:24px}
+.header-row{display:flex;justify-content:space-between;align-items:center}
+.user-greet{display:flex;align-items:center;gap:10px}
+.user-greet img{width:42px;height:42px;border-radius:50%;border:2px solid #f97316;object-fit:cover}
+.status-pill{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.12);padding:3px 10px;border-radius:20px;font-size:11px;color:#4ade80;margin-top:4px}
+.icon-btns{display:flex;gap:8px}
+.icon-btn{background:rgba(255,255,255,0.12);border:none;color:#fff;width:38px;height:38px;border-radius:12px;font-size:18px;position:relative;cursor:pointer}
+.cart-badge{position:absolute;top:-4px;right:-4px;background:#f97316;color:#fff;font-size:10px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold}
+
+/* البانر */
+.promo-banner{margin:-16px 16px 16px;background:linear-gradient(135deg,#111827,#1e293b);color:#fff;padding:16px;border-radius:18px;border:1px solid #f97316;box-shadow:0 8px 20px rgba(0,0,0,0.15);display:flex;justify-content:space-between;align-items:center}
+.promo-tag{background:#f97316;color:#fff;font-size:10px;padding:2px 8px;border-radius:6px;font-weight:bold}
+
+/* الأقسام الشبكية 3x3 */
+.sec-head{display:flex;justify-content:space-between;align-items:center;padding:10px 16px 6px}
+.sec-title{font-size:16px;font-weight:800;color:#0f172a}
+.sec-more{font-size:12px;color:#ea580c;font-weight:bold;background:none;border:none;cursor:pointer}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:6px 16px 14px}
+.cat-item{background:#fff;border-radius:14px;padding:12px 6px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.04);border:1px solid #e2e8f0;cursor:pointer;transition:0.2s}
+.cat-item:active{transform:scale(0.96);border-color:#f97316}
+.cat-emoji{font-size:28px;display:block;margin-bottom:6px}
+.cat-name{font-size:12px;font-weight:700;color:#1e293b}
+
+/* الماركات */
+.brands-scroll{display:flex;gap:10px;overflow-x:auto;padding:6px 16px 14px;scrollbar-width:none}
+.brand-chip{background:#fff;border:1px solid #e2e8f0;padding:8px 16px;border-radius:12px;font-weight:800;font-size:12px;color:#0f172a;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,0.03);cursor:pointer}
+.brand-chip.active{background:#0f172a;color:#f97316;border-color:#f97316}
+
+/* بطاقات المنتجات */
+.prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 16px 20px}
+.prod-card{background:#fff;border-radius:16px;padding:12px;border:1px solid #e2e8f0;box-shadow:0 4px 12px rgba(0,0,0,0.04);display:flex;flex-direction:column;justify-content:space-between}
+.prod-img{height:95px;background:#f1f5f9;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:40px;margin-bottom:10px}
+.add-btn{width:100%;padding:9px;background:#0f172a;color:#fff;border:none;border-radius:10px;font-size:12px;font-weight:bold;cursor:pointer;margin-bottom:8px}
+.add-btn:active{background:#f97316}
+.prod-name{font-size:13px;font-weight:800;color:#1e293b;text-align:left;direction:ltr}
+.prod-price{font-size:14px;font-weight:900;color:#ea580c;margin-top:4px}
+
+/* شريط التنقل السفلي */
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;align-items:center;padding:8px 0;z-index:20}
+.nav-btn{background:none;border:none;color:#64748b;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.nav-btn.active{color:#ea580c;font-weight:bold}
+.center-reels{background:#0f172a;color:#f97316;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin-top:-22px;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,0.2)}
+
+/* النوافذ المنبثقة (السلة / الطلبات / البحث) */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.modal-box{background:#fff;width:100%;max-width:480px;border-top-left-radius:24px;border-top-right-radius:24px;padding:20px;max-height:85vh;overflow-y:auto}
+.search-input{width:100%;padding:12px 16px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:14px;outline:none;margin:12px 0}
+.search-input:focus{border-color:#f97316}
 </style>
 </head>
 <body>
 
-<div id="auth-screen" class="container">
+<!-- 1. شاشة تسجيل الدخول والتسجيل -->
+<div id="auth-screen">
     <div class="logo-box">
-        <div class="logo-circle">
-            <img src="image_9e9f8e8c.jpg" alt="شركة الحسام">
-        </div>
-        <h1>شركة الحسام</h1>
-        <p class="subtitle">للاتصالات العامة - بوابة فنيي الصيانة</p>
+        <div class="logo-circle"><img src="image_9e9f8e8c.jpg" alt="شركة الحسام"></div>
+        <h1 style="font-size:22px">شركة الحسام للاتصالات العامة</h1>
+        <p style="font-size:12px;color:#9ca3af">منصة التجهيز الذكية لفنيي الصيانة</p>
     </div>
 
     <div class="tabs">
-        <button id="tab-reg" class="tab-btn active" onclick="showTab('reg')">حساب فني جديد</button>
-        <button id="tab-log" class="tab-btn" onclick="showTab('log')">تسجيل الدخول</button>
+        <button id="t-reg" class="tab-btn active" onclick="switchAuth('reg')">حساب فني جديد</button>
+        <button id="t-log" class="tab-btn" onclick="switchAuth('log')">تسجيل الدخول</button>
     </div>
 
-    <form id="reg-form" class="card" onsubmit="submitReg(event)">
+    <form id="f-reg" class="auth-card" onsubmit="doAuth(event)">
         <div class="form-group">
-            <label>اسم المستخدم (اليوزر)</label>
-            <input type="text" required placeholder="مثال: ali_repair">
+            <label>اسم الفني أو المحل (اليوزر)</label>
+            <input type="text" id="in-name" class="auth-input" required placeholder="مثال: Kazem Hussam">
         </div>
         <div class="form-group">
             <label>رقم الهاتف (واتساب)</label>
-            <input type="tel" required placeholder="0770xxxxxxx" dir="ltr">
+            <input type="tel" class="auth-input" required placeholder="0770xxxxxxx" dir="ltr">
         </div>
         <div class="form-group">
             <label>البريد الإلكتروني</label>
-            <input type="email" required placeholder="tech@example.com" dir="ltr">
+            <input type="email" class="auth-input" required placeholder="tech@example.com" dir="ltr">
         </div>
         <div class="form-group">
-            <label>صورة واجهة المحل أو الورشة (إلزامي للتحقق)</label>
+            <label>صورة واجهة المحل (للتحقق بالذكاء الاصطناعي)</label>
             <div class="upload-box">
-                <input type="file" accept="image/*" required onchange="loadPreview(event)">
-                <div id="upload-text">
-                    <span style="font-size:26px">📸</span>
-                    <p style="font-size:12px;color:#9ca3af;margin-top:4px">اضغط لرفع صورة واضحة لواجهة محلك</p>
-                </div>
-                <img id="preview-img" class="hidden">
+                <input type="file" accept="image/*" required onchange="prevShop(event)">
+                <p id="up-txt" style="font-size:12px;color:#9ca3af">📸 اضغط لرفع صورة واجهة المحل</p>
+                <img id="shop-prev" class="hidden" style="max-height:100px;border-radius:8px;margin-top:8px">
             </div>
         </div>
-        <div class="checkbox-group">
-            <input type="checkbox" id="human" required>
-            <label for="human" style="margin:0;color:#d1d5db">أؤكد أنني فني صيانة حقيقي والصورة تعود لمحلي</label>
-        </div>
-        <button type="submit" class="btn-primary">إرسال للتحقق بالذكاء الاصطناعي 🤖</button>
+        <button type="submit" class="btn-orange">تفعيل الحساب بالذكاء الاصطناعي 🤖</button>
     </form>
 
-    <form id="log-form" class="card hidden" onsubmit="submitLog(event)">
+    <form id="f-log" class="auth-card hidden" onsubmit="doAuth(event)">
         <div class="form-group">
             <label>اسم المستخدم أو رقم الهاتف</label>
-            <input type="text" required placeholder="أدخل اليوزر أو الرقم">
+            <input type="text" class="auth-input" required placeholder="أدخل اليوزر أو الرقم">
         </div>
         <div class="form-group">
             <label>كلمة المرور</label>
-            <input type="password" required placeholder="••••••••">
+            <input type="password" class="auth-input" required placeholder="••••••••">
         </div>
-        <button type="submit" class="btn-primary">دخول للتطبيق</button>
+        <button type="submit" class="btn-orange">دخول للمتجر</button>
     </form>
-
-    <div id="ai-box" class="card hidden" style="text-align:center;border-color:#f97316">
-        <div class="loader"></div>
-        <h3 class="orange">جاري الفحص بالذكاء الاصطناعي...</h3>
-        <p id="ai-msg" style="font-size:12px;color:#9ca3af;margin-top:8px">يتم تحليل صورة واجهة المحل والتأكد من هوية الفني...</p>
-    </div>
 </div>
 
-<div id="main-app" class="hidden" style="padding-bottom:75px">
-    <div class="header">
-        <div class="header-info">
-            <img src="image_9e9f8e8c.jpg" class="mini-logo" alt="لوجو">
-            <div>
-                <h2 style="font-size:15px">شركة الحسام للاتصالات</h2>
-                <span class="badge">● حساب فني موثق</span>
+<!-- 2. واجهة التطبيق الرئيسية -->
+<div id="main-store" class="app-wrap hidden">
+    <!-- الهيدر -->
+    <div class="top-header">
+        <div class="header-row">
+            <div class="user-greet">
+                <img src="image_9e9f8e8c.jpg" alt="لوجو">
+                <div>
+                    <div style="font-size:15px;font-weight:800">مرحباً، <span id="user-display">Kazem</span>! 👋</div>
+                    <div class="status-pill">● حسابك الفني مفعل</div>
+                </div>
             </div>
-        </div>
-        <button class="cart-btn">🛒 <span class="cart-count">0</span></button>
-    </div>
-
-    <div class="container">
-        <input type="text" placeholder="🔍 ابحث عن شاشة، آيسي، أداة صيانة...">
-
-        <div class="ai-banner">
-            <div>
-                <h3 class="orange" style="font-size:14px">المساعد الذكي للصيانة 🤖</h3>
-                <p style="font-size:11px;color:#d1d5db">اسأل عن بدائل الآيسيات أو اطلب قطعة مفقودة</p>
+            <div class="icon-btns">
+                <button class="icon-btn" onclick="alert('لا توجد إشعارات جديدة حالياً')">🔔</button>
+                <button class="icon-btn" onclick="openCart()">🛒<span id="c-count" class="cart-badge">0</span></button>
             </div>
-            <button style="background:#f97316;color:#fff;border:none;padding:8px 12px;border-radius:8px;font-weight:bold;font-size:12px">تحدث الآن</button>
-        </div>
-
-        <h3 style="font-size:14px;color:#d1d5db;margin-top:15px">الأقسام الرئيسية</h3>
-        <div class="grid">
-            <div class="cat-card">
-                <span class="cat-icon">📱</span>
-                <div class="cat-title">الشاشات والبطاريات</div>
-                <div class="cat-sub">وكالة ودرجة أولى</div>
-            </div>
-            <div class="cat-card">
-                <span class="cat-icon">🔌</span>
-                <div class="cat-title">الآيسيات والبوردات</div>
-                <div class="cat-sub">قطع دقيقة وفلاتات</div>
-            </div>
-            <div class="cat-card">
-                <span class="cat-icon">🛠️</span>
-                <div class="cat-title">عدد وأدوات الصيانة</div>
-                <div class="cat-sub">كاويات، مايكروسكوب، مواد</div>
-            </div>
-            <div class="cat-card">
-                <span class="cat-icon">💻</span>
-                <div class="cat-title">السوفت وير والسيرفرات</div>
-                <div class="cat-sub">تفعيل بوكسات وفتح شفرات</div>
-            </div>
-        </div>
-
-        <div class="special-order">
-            <p style="font-size:12px;color:#d1d5db">ما لكيت القطعة اللي تدور عليها بالمخزن؟</p>
-            <button class="btn-outline">📦 اطلبها إلنا من الوكالات (ويوصلك إشعار من تتوفر)</button>
         </div>
     </div>
 
-    <div class="bottom-nav">
-        <button class="nav-item active"><span style="font-size:18px">🏠</span>الرئيسية</button>
-        <button class="nav-item"><span style="font-size:18px">📦</span>طلباتي</button>
-        <button class="nav-item"><span style="font-size:18px">🤖</span>المساعد</button>
-        <button class="nav-item"><span style="font-size:18px">👤</span>حسابي</button>
+    <!-- بانر التوصيل السريع -->
+    <div class="promo-banner">
+        <div>
+            <span class="promo-tag">توصيل سريع ⚡</span>
+            <h3 style="font-size:15px;margin-top:6px">طلبك عند باب محلك خلال 24 ساعة</h3>
+            <p style="font-size:11px;color:#cbd5e1">توصيل لكافة محافظات العراق مع تتبع مباشر</p>
+        </div>
+        <span style="font-size:38px">🚚</span>
     </div>
-</div>
 
-<script>
