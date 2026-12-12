@@ -6,155 +6,159 @@
 <title>شركة الحسام للاتصالات العامة</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-body{background:#f3f4f6;color:#111827;line-height:1.5;padding-bottom:80px}
+body{background:#f8fafc;color:#0f172a;padding-bottom:75px}
 .hidden{display:none!important}
-
-/* شاشة الدخول (داكنة فخمة حسب اللوجو) */
-#auth-screen{background:#0b0f19;color:#fff;min-height:100vh;padding:20px;max-width:480px;margin:0 auto}
-.logo-box{text-align:center;margin-bottom:20px}
-.logo-circle{width:110px;height:110px;margin:0 auto 10px;border-radius:50%;border:3px solid #f97316;overflow:hidden;background:#111827;box-shadow:0 0 25px rgba(249,115,22,0.35)}
-.logo-circle img{width:100%;height:100%;object-fit:cover}
-.tabs{display:flex;background:#111827;padding:5px;border-radius:12px;margin-bottom:18px;border:1px solid #1f2937}
-.tab-btn{flex:1;padding:10px;border:none;background:transparent;color:#9ca3af;font-weight:bold;border-radius:8px;cursor:pointer}
-.tab-btn.active{background:#f97316;color:#fff}
-.auth-card{background:#111827;padding:20px;border-radius:16px;border:1px solid #1f2937}
-.form-group{margin-bottom:14px}
-.form-group label{display:block;font-size:12px;color:#9ca3af;margin-bottom:5px}
-.auth-input{width:100%;padding:12px;background:#0b0f19;border:1px solid #374151;border-radius:10px;color:#fff;font-size:14px;outline:none}
-.upload-box{border:2px dashed #374151;border-radius:12px;padding:15px;text-align:center;position:relative;background:#0b0f19}
-.upload-box input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
-.btn-orange{width:100%;padding:14px;background:#f97316;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:bold;cursor:pointer}
-
-/* واجهة المتجر الاحترافية */
-.app-wrap{max-width:480px;margin:0 auto;background:#f8fafc;min-height:100vh}
-.top-header{background:linear-gradient(135deg,#0f172a 0%,#1e293b 65%,#ea580c 140%);color:#fff;padding:18px 16px 28px;border-bottom-left-radius:24px;border-bottom-right-radius:24px}
-.header-row{display:flex;justify-content:space-between;align-items:center}
-.user-greet{display:flex;align-items:center;gap:10px}
-.user-greet img{width:42px;height:42px;border-radius:50%;border:2px solid #f97316;object-fit:cover}
-.status-pill{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.12);padding:3px 10px;border-radius:20px;font-size:11px;color:#4ade80;margin-top:4px}
-.icon-btns{display:flex;gap:8px}
-.icon-btn{background:rgba(255,255,255,0.12);border:none;color:#fff;width:38px;height:38px;border-radius:12px;font-size:18px;position:relative;cursor:pointer}
-.cart-badge{position:absolute;top:-4px;right:-4px;background:#f97316;color:#fff;font-size:10px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold}
-
-/* البانر */
-.promo-banner{margin:-16px 16px 16px;background:linear-gradient(135deg,#111827,#1e293b);color:#fff;padding:16px;border-radius:18px;border:1px solid #f97316;box-shadow:0 8px 20px rgba(0,0,0,0.15);display:flex;justify-content:space-between;align-items:center}
-.promo-tag{background:#f97316;color:#fff;font-size:10px;padding:2px 8px;border-radius:6px;font-weight:bold}
-
-/* الأقسام الشبكية 3x3 */
-.sec-head{display:flex;justify-content:space-between;align-items:center;padding:10px 16px 6px}
-.sec-title{font-size:16px;font-weight:800;color:#0f172a}
-.sec-more{font-size:12px;color:#ea580c;font-weight:bold;background:none;border:none;cursor:pointer}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:6px 16px 14px}
-.cat-item{background:#fff;border-radius:14px;padding:12px 6px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.04);border:1px solid #e2e8f0;cursor:pointer;transition:0.2s}
-.cat-item:active{transform:scale(0.96);border-color:#f97316}
-.cat-emoji{font-size:28px;display:block;margin-bottom:6px}
-.cat-name{font-size:12px;font-weight:700;color:#1e293b}
-
-/* الماركات */
-.brands-scroll{display:flex;gap:10px;overflow-x:auto;padding:6px 16px 14px;scrollbar-width:none}
-.brand-chip{background:#fff;border:1px solid #e2e8f0;padding:8px 16px;border-radius:12px;font-weight:800;font-size:12px;color:#0f172a;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,0.03);cursor:pointer}
-.brand-chip.active{background:#0f172a;color:#f97316;border-color:#f97316}
-
-/* بطاقات المنتجات */
-.prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 16px 20px}
-.prod-card{background:#fff;border-radius:16px;padding:12px;border:1px solid #e2e8f0;box-shadow:0 4px 12px rgba(0,0,0,0.04);display:flex;flex-direction:column;justify-content:space-between}
-.prod-img{height:95px;background:#f1f5f9;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:40px;margin-bottom:10px}
-.add-btn{width:100%;padding:9px;background:#0f172a;color:#fff;border:none;border-radius:10px;font-size:12px;font-weight:bold;cursor:pointer;margin-bottom:8px}
-.add-btn:active{background:#f97316}
-.prod-name{font-size:13px;font-weight:800;color:#1e293b;text-align:left;direction:ltr}
-.prod-price{font-size:14px;font-weight:900;color:#ea580c;margin-top:4px}
-
-/* شريط التنقل السفلي */
-.bottom-bar{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;align-items:center;padding:8px 0;z-index:20}
-.nav-btn{background:none;border:none;color:#64748b;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
-.nav-btn.active{color:#ea580c;font-weight:bold}
-.center-reels{background:#0f172a;color:#f97316;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin-top:-22px;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,0.2)}
-
-/* النوافذ المنبثقة (السلة / الطلبات / البحث) */
-.modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:50;display:flex;align-items:flex-end;justify-content:center}
-.modal-box{background:#fff;width:100%;max-width:480px;border-top-left-radius:24px;border-top-right-radius:24px;padding:20px;max-height:85vh;overflow-y:auto}
-.search-input{width:100%;padding:12px 16px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:14px;outline:none;margin:12px 0}
-.search-input:focus{border-color:#f97316}
+#auth{background:#0b0f19;color:#fff;min-height:100vh;padding:20px;max-width:480px;margin:0 auto}
+.logo{width:100px;height:100px;border-radius:50%;border:3px solid #f97316;margin:0 auto 10px;display:block;object-fit:cover}
+.tabs{display:flex;background:#111827;padding:4px;border-radius:10px;margin:15px 0}
+.tab{flex:1;padding:10px;border:none;background:none;color:#9ca3af;font-weight:bold;border-radius:8px}
+.tab.active{background:#f97316;color:#fff}
+.card{background:#111827;padding:18px;border-radius:14px;border:1px solid #1f2937}
+input{width:100%;padding:12px;margin:6px 0 12px;background:#0b0f19;border:1px solid #374151;border-radius:10px;color:#fff}
+.btn{width:100%;padding:13px;background:#f97316;color:#fff;border:none;border-radius:10px;font-weight:bold;font-size:15px}
+.wrap{max-width:480px;margin:0 auto}
+.head{background:linear-gradient(135deg,#0f172a,#1e293b 70%,#ea580c);color:#fff;padding:18px 16px 26px;border-radius:0 0 22px 22px;display:flex;justify-content:space-between;align-items:center}
+.banner{margin:-15px 16px 15px;background:#111827;color:#fff;padding:15px;border-radius:16px;border:1px solid #f97316;display:flex;justify-content:space-between;align-items:center}
+.title{padding:8px 16px;font-weight:800;font-size:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px 12px}
+.cat{background:#fff;padding:12px 5px;border-radius:12px;text-align:center;border:1px solid #e2e8f0;font-size:12px;font-weight:bold}
+.brands{display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px}
+.bchip{background:#fff;border:1px solid #cbd5e1;padding:7px 14px;border-radius:10px;font-weight:bold;font-size:12px;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.prod{background:#fff;padding:12px;border-radius:14px;border:1px solid #e2e8f0}
+.pimg{height:85px;background:#f1f5f9;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:36px;margin-bottom:8px}
+.add{width:100%;padding:8px;background:#0f172a;color:#fff;border:none;border-radius:8px;font-weight:bold;margin-bottom:6px}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;padding:10px 0;font-size:12px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.mbox{background:#fff;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:20px}
 </style>
 </head>
 <body>
 
-<!-- 1. شاشة تسجيل الدخول والتسجيل -->
-<div id="auth-screen">
-    <div class="logo-box">
-        <div class="logo-circle"><img src="image_9e9f8e8c.jpg" alt="شركة الحسام"></div>
-        <h1 style="font-size:22px">شركة الحسام للاتصالات العامة</h1>
-        <p style="font-size:12px;color:#9ca3af">منصة التجهيز الذكية لفنيي الصيانة</p>
-    </div>
-
+<div id="auth">
+    <img src="image_9e9f8e8c.jpg" class="logo" alt="لوجو">
+    <h2 style="text-align:center">شركة الحسام للاتصالات العامة</h2>
+    <p style="text-align:center;font-size:12px;color:#9ca3af">بوابة فنيي الصيانة</p>
     <div class="tabs">
-        <button id="t-reg" class="tab-btn active" onclick="switchAuth('reg')">حساب فني جديد</button>
-        <button id="t-log" class="tab-btn" onclick="switchAuth('log')">تسجيل الدخول</button>
+        <button id="t1" class="tab active" onclick="tab(1)">حساب فني جديد</button>
+        <button id="t2" class="tab" onclick="tab(2)">تسجيل الدخول</button>
     </div>
-
-    <form id="f-reg" class="auth-card" onsubmit="doAuth(event)">
-        <div class="form-group">
-            <label>اسم الفني أو المحل (اليوزر)</label>
-            <input type="text" id="in-name" class="auth-input" required placeholder="مثال: Kazem Hussam">
-        </div>
-        <div class="form-group">
-            <label>رقم الهاتف (واتساب)</label>
-            <input type="tel" class="auth-input" required placeholder="0770xxxxxxx" dir="ltr">
-        </div>
-        <div class="form-group">
-            <label>البريد الإلكتروني</label>
-            <input type="email" class="auth-input" required placeholder="tech@example.com" dir="ltr">
-        </div>
-        <div class="form-group">
-            <label>صورة واجهة المحل (للتحقق بالذكاء الاصطناعي)</label>
-            <div class="upload-box">
-                <input type="file" accept="image/*" required onchange="prevShop(event)">
-                <p id="up-txt" style="font-size:12px;color:#9ca3af">📸 اضغط لرفع صورة واجهة المحل</p>
-                <img id="shop-prev" class="hidden" style="max-height:100px;border-radius:8px;margin-top:8px">
-            </div>
-        </div>
-        <button type="submit" class="btn-orange">تفعيل الحساب بالذكاء الاصطناعي 🤖</button>
+    <form id="f1" class="card" onsubmit="enter(event)">
+        <input type="text" id="uname" required placeholder="اسم الفني أو المحل (اليوزر)">
+        <input type="tel" required placeholder="رقم الهاتف (0770xxxxxxx)">
+        <input type="email" required placeholder="البريد الإلكتروني">
+        <label style="font-size:12px;color:#9ca3af">صورة واجهة المحل (للتحقق بالذكاء الاصطناعي):</label>
+        <input type="file" accept="image/*" required style="padding:8px">
+        <button type="submit" class="btn">تفعيل الحساب بالذكاء الاصطناعي 🤖</button>
     </form>
-
-    <form id="f-log" class="auth-card hidden" onsubmit="doAuth(event)">
-        <div class="form-group">
-            <label>اسم المستخدم أو رقم الهاتف</label>
-            <input type="text" class="auth-input" required placeholder="أدخل اليوزر أو الرقم">
-        </div>
-        <div class="form-group">
-            <label>كلمة المرور</label>
-            <input type="password" class="auth-input" required placeholder="••••••••">
-        </div>
-        <button type="submit" class="btn-orange">دخول للمتجر</button>
+    <form id="f2" class="card hidden" onsubmit="enter(event)">
+        <input type="text" required placeholder="اسم المستخدم أو الهاتف">
+        <input type="password" required placeholder="كلمة المرور">
+        <button type="submit" class="btn">دخول للمتجر</button>
     </form>
 </div>
 
-<!-- 2. واجهة التطبيق الرئيسية -->
-<div id="main-store" class="app-wrap hidden">
-    <!-- الهيدر -->
-    <div class="top-header">
-        <div class="header-row">
-            <div class="user-greet">
-                <img src="image_9e9f8e8c.jpg" alt="لوجو">
-                <div>
-                    <div style="font-size:15px;font-weight:800">مرحباً، <span id="user-display">Kazem</span>! 👋</div>
-                    <div class="status-pill">● حسابك الفني مفعل</div>
-                </div>
-            </div>
-            <div class="icon-btns">
-                <button class="icon-btn" onclick="alert('لا توجد إشعارات جديدة حالياً')">🔔</button>
-                <button class="icon-btn" onclick="openCart()">🛒<span id="c-count" class="cart-badge">0</span></button>
-            </div>
-        </div>
-    </div>
-
-    <!-- بانر التوصيل السريع -->
-    <div class="promo-banner">
+<div id="store" class="wrap hidden">
+    <div class="head">
         <div>
-            <span class="promo-tag">توصيل سريع ⚡</span>
-            <h3 style="font-size:15px;margin-top:6px">طلبك عند باب محلك خلال 24 ساعة</h3>
-            <p style="font-size:11px;color:#cbd5e1">توصيل لكافة محافظات العراق مع تتبع مباشر</p>
+            <div style="font-weight:bold;font-size:15px">مرحباً، <span id="dname">Kazem</span>! 👋</div>
+            <div style="font-size:11px;color:#4ade80">● حسابك الفني مفعل</div>
         </div>
-        <span style="font-size:38px">🚚</span>
+        <button onclick="openM('m-cart')" style="background:rgba(255,255,255,0.15);border:none;color:#fff;padding:8px 12px;border-radius:10px;font-size:16px">🛒 <span id="cnt">0</span></button>
     </div>
 
+    <div class="banner">
+        <div>
+            <div style="color:#f97316;font-size:11px;font-weight:bold">توصيل سريع ⚡</div>
+            <div style="font-size:14px;font-weight:bold">طلبك عند باب محلك خلال 24 ساعة</div>
+        </div>
+        <span style="font-size:32px">🚚</span>
+    </div>
+
+    <div class="title">الأدوات والمعدات</div>
+    <div class="grid3">
+        <div class="cat" onclick="filt('معدات لحام')">🔥<br>معدات لحام</div>
+        <div class="cat" onclick="filt('مستلزمات لحام')">🧪<br>مستلزمات لحام</div>
+        <div class="cat" onclick="filt('فك وتركيب')">🪛<br>فك وتركيب</div>
+        <div class="cat" onclick="filt('فحص وقياس')">📟<br>فحص وقياس</div>
+        <div class="cat" onclick="filt('مايكروسكوب')">🔬<br>مايكروسكوب</div>
+        <div class="cat" onclick="filt('مبرمجات')">💻<br>مبرمجات</div>
+    </div>
+
+    <div class="title">قطع الغيار</div>
+    <div class="grid3">
+        <div class="cat" onclick="filt('شاشات')">📱<br>شاشات</div>
+        <div class="cat" onclick="filt('بطاريات')">🔋<br>بطاريات</div>
+        <div class="cat" onclick="filt('فلات شحن')">🔌<br>فلات شحن</div>
+        <div class="cat" onclick="filt('ازرار بور')">🔘<br>ازرار بور</div>
+        <div class="cat" onclick="filt('قواعد شحن')">⚡<br>قواعد شحن</div>
+        <div class="cat" onclick="filt('بوردات CNC')">🧠<br>بوردات CNC</div>
+    </div>
+
+    <div class="title">العلامات التجارية</div>
+    <div class="brands">
+        <div class="bchip" onclick="filt('الكل')">الكل</div>
+        <div class="bchip">MECHANIC</div>
+        <div class="bchip">YAXUN</div>
+        <div class="bchip">AIDA</div>
+        <div class="bchip">RELIFE</div>
+        <div class="bchip">SUGON</div>
+        <div class="bchip">RF4</div>
+        <div class="bchip">KAISI</div>
+    </div>
+
+    <div class="title" id="ptitle">المنتجات المميزة</div>
+    <div class="grid2" id="plist"></div>
+
+    <div class="nav">
+        <div onclick="filt('الكل')">🏠 الرئيسية</div>
+        <div onclick="openM('m-search')">🔍 بحث</div>
+        <div onclick="showOrders()">🧾 طلباتي</div>
+        <div onclick="openM('m-req')">📦 اطلب قطعة</div>
+    </div>
+</div>
+
+<div id="m-cart" class="modal hidden">
+    <div class="mbox">
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px"><b>🛒 السلة</b><span onclick="closeM()">✖</span></div>
+        <div id="citems" style="margin-bottom:12px;font-size:13px"></div>
+        <div style="font-size:13px;margin-bottom:12px">
+            <label><input type="radio" name="p" checked style="width:auto"> دفع عند الاستلام</label><br>
+            <label><input type="radio" name="p" style="width:auto"> تحويل (زين كاش / ماستر كارد)</label>
+        </div>
+        <button class="btn" onclick="orderNow()">إتمام الطلب (<span id="tot">0</span> د.ع)</button>
+    </div>
+</div>
+
+<div id="m-search" class="modal hidden">
+    <div class="mbox">
+        <div style="display:flex;justify-content:space-between"><b>🔍 بحث في المخزن</b><span onclick="closeM()">✖</span></div>
+        <input type="text" id="sin" oninput="doSearch()" placeholder="اكتب اسم الشاشة أو الأداة..." style="background:#f1f5f9;color:#000;border-color:#cbd5e1">
+        <div id="sres"></div>
+    </div>
+</div>
+
+<div id="m-req" class="modal hidden">
+    <div class="mbox">
+        <div style="display:flex;justify-content:space-between"><b>📦 اطلب قطعة غير متوفرة</b><span onclick="closeM()">✖</span></div>
+        <p style="font-size:12px;color:#64748b;margin:6px 0">نرسل طلبك للوكالات ويصلك إشعار فور توفرها:</p>
+        <input type="text" id="reqin" placeholder="مثال: شاشة Xiaomi Mi 11 Ultra" style="background:#f1f5f9;color:#000;border-color:#cbd5e1">
+        <button class="btn" onclick="sendReq()">إرسال للوكالات 🔔</button>
+    </div>
+</div>
+
+<script>
+const prods=[
+{id:1,n:"LCD SAM A022 / A125",p:12000,c:"شاشات",i:"📱"},
+{id:2,n:"Battery IPH 13 OR",p:20000,c:"بطاريات",i:"🔋"},
+{id:3,n:"MA3+ Smoke Absorber",p:10000,c:"معدات لحام",i:"🌬️"},
+{id:4,n:"RL-068-TIP",p:2000,c:"مستلزمات لحام",i:"✒️"},
+{id:5,n:"EASY RESTORE",p:10000,c:"مبرمجات",i:"🔌"},
+{id:6,n:"Mechanic iCharge",p:25000,c:"فحص وقياس",i:"📟"}
+];
+let cart=[],ords=[];
+function tab(x){document.getElementById('f1').classList.toggle('hidden',x!==1);document.getElementById('f2').classList.toggle('hidden',x!==2);document.getElementById('t1').classList.toggle('active',x===1);document.getElementById('t2').classList.toggle('active',x===2)}
+function enter(e){e.preventDefault();const u=document.getElementById('uname').value;if(u)document.getElementById('dname').innerText=u;document.getElementById('auth').classList.add('hidden');document.getElementById('store').classList.remove('hidden');render(prods)}
+function render(l){document.getElementById('plist').innerHTML=l.map(x=>`<div class="prod"><div class="pimg">${x.i}</div><button class="add" onclick="add(${x.id})">إضافة للسلة</button><div style="font-weight:bold;font-size:13px;direction:ltr">${x.n}</div><div style="color:#ea580c;font-weight:900;font-size:14px">${x.p.toLocaleString()} د.ع</div></div>`).join('')}
+function filt(c){document.getElementById('ptitle').innerText=c==='الكل'?'المنتجات المميزة':'قسم: '+c;render(c==='الكل'?prods:prods.filter(x=>x.c===c))}
+function add(id){cart.push(prods.find(x=>x.id===id));document.getElementById('cnt').innerText=cart.length}
