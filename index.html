@@ -4,33 +4,35 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>شركة الحسام للاتصالات العامة</title>
+<script src="https://jsdelivr.net"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{background:#f8fafc;color:#0f172a;padding-bottom:75px}
 .hidden{display:none!important}
 #auth{background:#0b0f19;color:#fff;min-height:100vh;padding:20px;max-width:480px;margin:0 auto}
-.logo{width:100px;height:100px;border-radius:50%;border:3px solid #f97316;margin:0 auto 10px;display:block;object-fit:cover}
+.logo{width:105px;height:105px;border-radius:50%;border:3px solid #f97316;margin:0 auto 10px;display:block;object-fit:cover}
 .tabs{display:flex;background:#111827;padding:4px;border-radius:10px;margin:15px 0}
-.tab{flex:1;padding:10px;border:none;background:none;color:#9ca3af;font-weight:bold;border-radius:8px}
+.tab{flex:1;padding:10px;border:none;background:none;color:#9ca3af;font-weight:bold;border-radius:8px;cursor:pointer}
 .tab.active{background:#f97316;color:#fff}
 .card{background:#111827;padding:18px;border-radius:14px;border:1px solid #1f2937}
-input{width:100%;padding:12px;margin:6px 0 12px;background:#0b0f19;border:1px solid #374151;border-radius:10px;color:#fff}
-.btn{width:100%;padding:13px;background:#f97316;color:#fff;border:none;border-radius:10px;font-weight:bold;font-size:15px}
+input,select{width:100%;padding:12px;margin:6px 0 12px;background:#0b0f19;border:1px solid #374151;border-radius:10px;color:#fff;font-size:14px}
+.btn{width:100%;padding:13px;background:#f97316;color:#fff;border:none;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer}
 .wrap{max-width:480px;margin:0 auto}
 .head{background:linear-gradient(135deg,#0f172a,#1e293b 70%,#ea580c);color:#fff;padding:18px 16px 26px;border-radius:0 0 22px 22px;display:flex;justify-content:space-between;align-items:center}
 .banner{margin:-15px 16px 15px;background:#111827;color:#fff;padding:15px;border-radius:16px;border:1px solid #f97316;display:flex;justify-content:space-between;align-items:center}
 .title{padding:8px 16px;font-weight:800;font-size:15px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px 12px}
-.cat{background:#fff;padding:12px 5px;border-radius:12px;text-align:center;border:1px solid #e2e8f0;font-size:12px;font-weight:bold}
+.cat{background:#fff;padding:12px 5px;border-radius:12px;text-align:center;border:1px solid #e2e8f0;font-size:12px;font-weight:bold;cursor:pointer}
 .brands{display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px}
-.bchip{background:#fff;border:1px solid #cbd5e1;padding:7px 14px;border-radius:10px;font-weight:bold;font-size:12px;white-space:nowrap}
+.bchip{background:#fff;border:1px solid #cbd5e1;padding:7px 14px;border-radius:10px;font-weight:bold;font-size:12px;white-space:nowrap;cursor:pointer}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
 .prod{background:#fff;padding:12px;border-radius:14px;border:1px solid #e2e8f0}
 .pimg{height:85px;background:#f1f5f9;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:36px;margin-bottom:8px}
-.add{width:100%;padding:8px;background:#0f172a;color:#fff;border:none;border-radius:8px;font-weight:bold;margin-bottom:6px}
-.nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;padding:10px 0;font-size:12px}
+.add{width:100%;padding:8px;background:#0f172a;color:#fff;border:none;border-radius:8px;font-weight:bold;margin-bottom:6px;cursor:pointer}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;padding:10px 0;font-size:12px;cursor:pointer}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:flex-end;justify-content:center;z-index:50}
-.mbox{background:#fff;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:20px}
+.mbox{background:#fff;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:20px;max-height:85vh;overflow-y:auto}
+.lin{background:#f1f5f9!important;color:#0f172a!important;border-color:#cbd5e1!important}
 </style>
 </head>
 <body>
@@ -38,23 +40,24 @@ input{width:100%;padding:12px;margin:6px 0 12px;background:#0b0f19;border:1px so
 <div id="auth">
     <img src="image_9e9f8e8c.jpg" class="logo" alt="لوجو">
     <h2 style="text-align:center">شركة الحسام للاتصالات العامة</h2>
-    <p style="text-align:center;font-size:12px;color:#9ca3af">بوابة فنيي الصيانة</p>
+    <p style="text-align:center;font-size:12px;color:#9ca3af">بوابة فنيي الصيانة المعتمدة</p>
     <div class="tabs">
         <button id="t1" class="tab active" onclick="tab(1)">حساب فني جديد</button>
         <button id="t2" class="tab" onclick="tab(2)">تسجيل الدخول</button>
     </div>
-    <form id="f1" class="card" onsubmit="enter(event)">
-        <input type="text" id="uname" required placeholder="اسم الفني أو المحل (اليوزر)">
-        <input type="tel" required placeholder="رقم الهاتف (0770xxxxxxx)">
-        <input type="email" required placeholder="البريد الإلكتروني">
+    <form id="f1" class="card" onsubmit="regTech(event)">
+        <input type="text" id="ru" required placeholder="اسم الفني أو المحل (اليوزر)">
+        <input type="tel" id="rp" required placeholder="رقم الهاتف (0770xxxxxxx)">
+        <input type="email" id="re" required placeholder="البريد الإلكتروني">
+        <input type="password" id="rpw" required placeholder="كلمة المرور">
         <label style="font-size:12px;color:#9ca3af">صورة واجهة المحل (للتحقق بالذكاء الاصطناعي):</label>
         <input type="file" accept="image/*" required style="padding:8px">
-        <button type="submit" class="btn">تفعيل الحساب بالذكاء الاصطناعي 🤖</button>
+        <button type="submit" id="rbtn" class="btn">تفعيل الحساب بالذكاء الاصطناعي 🤖</button>
     </form>
-    <form id="f2" class="card hidden" onsubmit="enter(event)">
-        <input type="text" required placeholder="اسم المستخدم أو الهاتف">
-        <input type="password" required placeholder="كلمة المرور">
-        <button type="submit" class="btn">دخول للمتجر</button>
+    <form id="f2" class="card hidden" onsubmit="logTech(event)">
+        <input type="text" id="lu" required placeholder="اسم المستخدم (اليوزر)">
+        <input type="password" id="lpw" required placeholder="كلمة المرور">
+        <button type="submit" id="lbtn" class="btn">دخول للمتجر</button>
     </form>
 </div>
 
@@ -64,7 +67,10 @@ input{width:100%;padding:12px;margin:6px 0 12px;background:#0b0f19;border:1px so
             <div style="font-weight:bold;font-size:15px">مرحباً، <span id="dname">Kazem</span>! 👋</div>
             <div style="font-size:11px;color:#4ade80">● حسابك الفني مفعل</div>
         </div>
-        <button onclick="openM('m-cart')" style="background:rgba(255,255,255,0.15);border:none;color:#fff;padding:8px 12px;border-radius:10px;font-size:16px">🛒 <span id="cnt">0</span></button>
+        <div style="display:flex;gap:8px">
+            <button id="abtn" class="hidden" onclick="openM('m-admin')" style="background:#f97316;border:none;color:#fff;padding:8px 10px;border-radius:10px;font-size:12px;font-weight:bold">⚙️ الإدارة</button>
+            <button onclick="openM('m-cart')" style="background:rgba(255,255,255,0.15);border:none;color:#fff;padding:8px 12px;border-radius:10px;font-size:16px">🛒 <span id="cnt">0</span></button>
+        </div>
     </div>
 
     <div class="banner">
@@ -98,33 +104,32 @@ input{width:100%;padding:12px;margin:6px 0 12px;background:#0b0f19;border:1px so
     <div class="title">العلامات التجارية</div>
     <div class="brands">
         <div class="bchip" onclick="filt('الكل')">الكل</div>
-        <div class="bchip">MECHANIC</div>
-        <div class="bchip">YAXUN</div>
-        <div class="bchip">AIDA</div>
-        <div class="bchip">RELIFE</div>
-        <div class="bchip">SUGON</div>
-        <div class="bchip">RF4</div>
-        <div class="bchip">KAISI</div>
+        <div class="bchip" onclick="filtB('MECHANIC')">MECHANIC</div>
+        <div class="bchip" onclick="filtB('YAXUN')">YAXUN</div>
+        <div class="bchip" onclick="filtB('AIDA')">AIDA</div>
+        <div class="bchip" onclick="filtB('RELIFE')">RELIFE</div>
+        <div class="bchip" onclick="filtB('SUGON')">SUGON</div>
+        <div class="bchip" onclick="filtB('KAISI')">KAISI</div>
     </div>
 
-    <div class="title" id="ptitle">المنتجات المميزة</div>
+    <div class="title" id="ptitle">المنتجات المتوفرة</div>
     <div class="grid2" id="plist"></div>
 
     <div class="nav">
         <div onclick="filt('الكل')">🏠 الرئيسية</div>
         <div onclick="openM('m-search')">🔍 بحث</div>
-        <div onclick="showOrders()">🧾 طلباتي</div>
+        <div onclick="loadOrds()">🧾 طلباتي</div>
         <div onclick="openM('m-req')">📦 اطلب قطعة</div>
     </div>
 </div>
 
 <div id="m-cart" class="modal hidden">
     <div class="mbox">
-        <div style="display:flex;justify-content:space-between;margin-bottom:10px"><b>🛒 السلة</b><span onclick="closeM()">✖</span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px"><b>🛒 سلة المشتريات</b><span onclick="closeM()">✖</span></div>
         <div id="citems" style="margin-bottom:12px;font-size:13px"></div>
         <div style="font-size:13px;margin-bottom:12px">
-            <label><input type="radio" name="p" checked style="width:auto"> دفع عند الاستلام</label><br>
-            <label><input type="radio" name="p" style="width:auto"> تحويل (زين كاش / ماستر كارد)</label>
+            <label><input type="radio" name="pay" value="دفع عند الاستلام" checked style="width:auto"> 💵 دفع عند الاستلام</label><br>
+            <label><input type="radio" name="pay" value="تحويل مالي" style="width:auto"> 💳 تحويل مالي (زين كاش / ماستر)</label>
         </div>
         <button class="btn" onclick="orderNow()">إتمام الطلب (<span id="tot">0</span> د.ع)</button>
     </div>
@@ -133,7 +138,7 @@ input{width:100%;padding:12px;margin:6px 0 12px;background:#0b0f19;border:1px so
 <div id="m-search" class="modal hidden">
     <div class="mbox">
         <div style="display:flex;justify-content:space-between"><b>🔍 بحث في المخزن</b><span onclick="closeM()">✖</span></div>
-        <input type="text" id="sin" oninput="doSearch()" placeholder="اكتب اسم الشاشة أو الأداة..." style="background:#f1f5f9;color:#000;border-color:#cbd5e1">
+        <input type="text" id="sin" class="lin" oninput="doSearch()" placeholder="اكتب اسم القطعة...">
         <div id="sres"></div>
     </div>
 </div>
@@ -141,24 +146,23 @@ input{width:100%;padding:12px;margin:6px 0 12px;background:#0b0f19;border:1px so
 <div id="m-req" class="modal hidden">
     <div class="mbox">
         <div style="display:flex;justify-content:space-between"><b>📦 اطلب قطعة غير متوفرة</b><span onclick="closeM()">✖</span></div>
-        <p style="font-size:12px;color:#64748b;margin:6px 0">نرسل طلبك للوكالات ويصلك إشعار فور توفرها:</p>
-        <input type="text" id="reqin" placeholder="مثال: شاشة Xiaomi Mi 11 Ultra" style="background:#f1f5f9;color:#000;border-color:#cbd5e1">
+        <input type="text" id="reqin" class="lin" placeholder="مثال: شاشة Xiaomi Mi 11 Ultra">
         <button class="btn" onclick="sendReq()">إرسال للوكالات 🔔</button>
     </div>
 </div>
 
-<script>
-const prods=[
-{id:1,n:"LCD SAM A022 / A125",p:12000,c:"شاشات",i:"📱"},
-{id:2,n:"Battery IPH 13 OR",p:20000,c:"بطاريات",i:"🔋"},
-{id:3,n:"MA3+ Smoke Absorber",p:10000,c:"معدات لحام",i:"🌬️"},
-{id:4,n:"RL-068-TIP",p:2000,c:"مستلزمات لحام",i:"✒️"},
-{id:5,n:"EASY RESTORE",p:10000,c:"مبرمجات",i:"🔌"},
-{id:6,n:"Mechanic iCharge",p:25000,c:"فحص وقياس",i:"📟"}
-];
-let cart=[],ords=[];
-function tab(x){document.getElementById('f1').classList.toggle('hidden',x!==1);document.getElementById('f2').classList.toggle('hidden',x!==2);document.getElementById('t1').classList.toggle('active',x===1);document.getElementById('t2').classList.toggle('active',x===2)}
-function enter(e){e.preventDefault();const u=document.getElementById('uname').value;if(u)document.getElementById('dname').innerText=u;document.getElementById('auth').classList.add('hidden');document.getElementById('store').classList.remove('hidden');render(prods)}
-function render(l){document.getElementById('plist').innerHTML=l.map(x=>`<div class="prod"><div class="pimg">${x.i}</div><button class="add" onclick="add(${x.id})">إضافة للسلة</button><div style="font-weight:bold;font-size:13px;direction:ltr">${x.n}</div><div style="color:#ea580c;font-weight:900;font-size:14px">${x.p.toLocaleString()} د.ع</div></div>`).join('')}
-function filt(c){document.getElementById('ptitle').innerText=c==='الكل'?'المنتجات المميزة':'قسم: '+c;render(c==='الكل'?prods:prods.filter(x=>x.c===c))}
-function add(id){cart.push(prods.find(x=>x.id===id));document.getElementById('cnt').innerText=cart.length}
+<div id="m-orders" class="modal hidden">
+    <div class="mbox">
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px"><b>🧾 سجل طلباتي</b><span onclick="closeM()">✖</span></div>
+        <div id="olist" style="font-size:13px"></div>
+    </div>
+</div>
+
+<div id="m-admin" class="modal hidden">
+    <div class="mbox">
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px"><b>⚙️ لوحة إدارة شركة الحسام</b><span onclick="closeM()">✖</span></div>
+        <input type="text" id="apn" class="lin" placeholder="اسم المنتج الجديد">
+        <input type="number" id="app" class="lin" placeholder="السعر بالدينار العراقي">
+        <select id="apc" class="lin">
+            <option value="شاشات">شاشات</option>
+            <option value="بطاريات">بطاريات</option>
