@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة الحسام للاتصالات العامة - بوابة الفنيين</title>
+    <script src="https://tailwindcss.com"></script>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0b0f19;
+            color: #ffffff;
+        }
+        .brand-orange { color: #f97316; }
+        .bg-brand-orange { background-color: #f97316; }
+        .bg-brand-dark { background-color: #111827; }
+        .border-brand-orange { border-color: #f97316; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- شاشة تسجيل الدخول والتسجيل -->
+    <div id="auth-screen" class="max-w-md w-full mx-auto p-6 my-auto">
+        <div class="text-center mb-6">
+            <!-- مكان اللوجو -->
+            <div class="w-24 h-24 mx-auto bg-gray-900 rounded-full flex items-center justify-center border-2 border-brand-orange shadow-lg shadow-orange-500/20 mb-3">
+                <span class="text-3xl font-black brand-orange">🐆</span>
+            </div>
+            <h1 class="text-2xl font-black tracking-wide">شركة الحسام</h1>
+            <p class="text-sm text-gray-400">للاتصالات العامة - بوابة فنيي الصيانة</p>
+        </div>
+
+        <!-- أزرار التبديل بين الدخول والتسجيل -->
+        <div class="flex bg-gray-900 p-1 rounded-xl mb-6 border border-gray-800">
+            <button onclick="switchTab('register')" id="tab-register" class="w-1/2 py-2 rounded-lg font-bold text-sm bg-brand-orange text-white transition">حساب فني جديد</button>
+            <button onclick="switchTab('login')" id="tab-login" class="w-1/2 py-2 rounded-lg font-bold text-sm text-gray-400 hover:text-white transition">تسجيل الدخول</button>
+        </div>
+
+        <!-- نموذج إنشاء حساب فني جديد -->
+        <form id="register-form" onsubmit="handleRegister(event)" class="space-y-4 bg-brand-dark p-6 rounded-2xl border border-gray-800 shadow-xl">
+            <div>
+                <label class="block text-xs text-gray-400 mb-1">اسم المستخدم (اليوزر)</label>
+                <input type="text" id="reg-user" required placeholder="مثال: ali_repair" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-orange">
+            </div>
+
+            <div>
+                <label class="block text-xs text-gray-400 mb-1">رقم الهاتف (واتساب)</label>
+                <input type="tel" id="reg-phone" required placeholder="0770xxxxxxx" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-orange text-left" dir="ltr">
+            </div>
+
+            <div>
+                <label class="block text-xs text-gray-400 mb-1">البريد الإلكتروني</label>
+                <input type="email" id="reg-email" required placeholder="tech@example.com" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-orange text-left" dir="ltr">
+            </div>
+
+            <div>
+                <label class="block text-xs text-gray-400 mb-1">صورة واجهة المحل أو الورشة (إلزامي للتحقق)</label>
+                <div class="border-2 border-dashed border-gray-700 rounded-xl p-4 text-center hover:border-brand-orange transition cursor-pointer relative">
+                    <input type="file" id="shop-image" accept="image/*" required onchange="previewImage(event)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                    <div id="upload-placeholder">
+                        <span class="text-2xl">📸</span>
+                        <p class="text-xs text-gray-400 mt-1">اضغط لرفع صورة واضحة لواجهة محلك</p>
+                    </div>
+                    <img id="image-preview" class="hidden max-h-32 mx-auto rounded-lg mt-2" />
+                </div>
+            </div>
+
+            <!-- التحقق البشري -->
+            <div class="flex items-center gap-2 bg-gray-900 p-3 rounded-xl border border-gray-800">
+                <input type="checkbox" id="human-check" required class="w-4 h-4 accent-orange-500">
+                <label for="human-check" class="text-xs text-gray-300">أؤكد أنني فني صيانة حقيقي والصورة تعود لمحلي</label>
+            </div>
+
+            <button type="submit" class="w-full bg-brand-orange hover:bg-orange-600 text-white font-bold py-3 rounded-xl shadow-lg shadow-orange-500/30 transition">
+                إرسال للتحقق بالذكاء الاصطناعي 🤖
+            </button>
+        </form>
+
+        <!-- نموذج تسجيل الدخول -->
+        <form id="login-form" onsubmit="handleLogin(event)" class="hidden space-y-4 bg-brand-dark p-6 rounded-2xl border border-gray-800 shadow-xl">
+            <div>
+                <label class="block text-xs text-gray-400 mb-1">اسم المستخدم أو رقم الهاتف</label>
+                <input type="text" required placeholder="أدخل اليوزر أو الرقم" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-orange">
+            </div>
+            <div>
+                <label class="block text-xs text-gray-400 mb-1">كلمة المرور / رمز التحقق</label>
+                <input type="password" required placeholder="••••••••" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-orange">
+            </div>
+            <button type="submit" class="w-full bg-brand-orange hover:bg-orange-600 text-white font-bold py-3 rounded-xl shadow-lg transition">
+                دخول للتطبيق
+            </button>
+        </form>
+
+        <!-- شاشة فحص الذكاء الاصطناعي -->
+        <div id="ai-verifying" class="hidden text-center bg-brand-dark p-8 rounded-2xl border border-brand-orange mt-4">
+            <div class="animate-spin w-12 h-12 border-4 border-brand-orange border-t-transparent rounded-full mx-auto mb-4"></div>
+            <h3 class="font-bold text-lg brand-orange">جاري الفحص بواسطة الذكاء الاصطناعي...</h3>
+            <p id="ai-status-text" class="text-xs text-gray-400 mt-2">يتم الآن تحليل صورة واجهة المحل والتأكد من هوية الفني...</p>
+        </div>
+    </div>
+
+    <!-- واجهة التطبيق الرئيسية (تظهر بعد الموافقة) -->
+    <div id="app-dashboard" class="hidden max-w-md w-full mx-auto pb-20">
+        <!-- الهيدر -->
+        <header class="bg-brand-dark p-4 border-b border-gray-800 flex justify-between items-center sticky top-0 z-10">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gray-900 rounded-full flex items-center justify-center border border-brand-orange">
+                    <span>🐆</span>
+                </div>
+                <div>
+                    <h2 class="font-bold text-sm">شركة الحسام للاتصالات</h2>
+                    <span class="text-xs text-green-400 flex items-center gap-1">● حساب فني موثق</span>
+                </div>
+            </div>
+            <button class="relative bg-gray-900 p-2 rounded-xl border border-gray-800">
+                🛒
+                <span class="absolute -top-1 -right-1 bg-brand-orange text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+            </button>
+        </header>
+
+        <!-- شريط البحث والمساعد الذكي -->
+        <div class="p-4">
+            <div class="relative">
+                <input type="text" placeholder="ابحث عن شاشة، آيسي، أداة صيانة..." class="w-full bg-brand-dark border border-gray-700 rounded-xl py-3 px-4 pr-10 text-sm focus:outline-none focus:border-brand-orange">
+                <span class="absolute right-3 top-3.5 text-gray-400">🔍</span>
+            </div>
+            
+            <!-- بانر المساعد الذكي -->
+            <div class="mt-4 bg-gradient-to-l from-orange-600/20 to-gray-900 border border-brand-orange/40 p-4 rounded-2xl flex items-center justify-between">
+                <div>
+                    <h3 class="font-bold text-sm brand-orange">المساعد الذكي للصيانة 🤖</h3>
+                    <p class="text-xs text-gray-300 mt-1">اسأل عن بدائل الآيسيات أو اطلب قطعة غير متوفرة</p>
+                </div>
+                <button class="bg-brand-orange text-xs font-bold px-3 py-2 rounded-lg">تحدث الآن</button>
+            </div>
+        </div>
+
+        <!-- الأقسام المتعددة -->
+        <div class="px-4">
+            <h3 class="font-bold text-sm mb-3 text-gray-300">الأقسام الرئيسية</h3>
+            <div class="grid grid-cols-2 gap-3">
+                <div class="bg-brand-dark p-4 rounded-2xl border border-gray-800 hover:border-brand-orange transition cursor-pointer text-center">
+                    <span class="text-3xl">📱</span>
+                    <h4 class="font-bold text-sm mt-2">الشاشات والبطاريات</h4>
+                    <p class="text-[11px] text-gray-400">وكالة ودرجة أولى</p>
+                </div>
+                <div class="bg-brand-dark p-4 rounded-2xl border border-gray-800 hover:border-brand-orange transition cursor-pointer text-center">
+                    <span class="text-3xl">🔌</span>
+                    <h4 class="font-bold text-sm mt-2">الآيسيات والبوردات</h4>
+                    <p class="text-[11px] text-gray-400">قطع دقيقة وفلاتات</p>
+                </div>
+                <div class="bg-brand-dark p-4 rounded-2xl border border-gray-800 hover:border-brand-orange transition cursor-pointer text-center">
+                    <span class="text-3xl">🛠️</span>
+                    <h4 class="font-bold text-sm mt-2">عدد وأدوات الصيانة</h4>
+                    <p class="text-[11px] text-gray-400">كاويات، مايكروسكوب، مواد</p>
+                </div>
+                <div class="bg-brand-dark p-4 rounded-2xl border border-gray-800 hover:border-brand-orange transition cursor-pointer text-center">
+                    <span class="text-3xl">💻</span>
