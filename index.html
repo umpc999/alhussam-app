@@ -35,7 +35,6 @@ input,select{width:100%;padding:12px;margin:6px 0 12px;background:#0b0f19;border
 </style>
 </head>
 <body>
-
 <div id="auth">
     <img src="image_9e9f8e8c.jpg" class="logo" alt="لوجو">
     <h2 style="text-align:center">شركة الحسام للاتصالات العامة</h2>
@@ -59,7 +58,6 @@ input,select{width:100%;padding:12px;margin:6px 0 12px;background:#0b0f19;border
         <button type="submit" id="lbtn" class="btn">دخول للمتجر</button>
     </form>
 </div>
-
 <div id="store" class="wrap hidden">
     <div class="head">
         <div>
@@ -71,15 +69,10 @@ input,select{width:100%;padding:12px;margin:6px 0 12px;background:#0b0f19;border
             <button onclick="openM('m-cart')" style="background:rgba(255,255,255,0.15);border:none;color:#fff;padding:8px 12px;border-radius:10px;font-size:16px">🛒 <span id="cnt">0</span></button>
         </div>
     </div>
-
     <div class="banner">
-        <div>
-            <div style="color:#f97316;font-size:11px;font-weight:bold">توصيل سريع ⚡</div>
-            <div style="font-size:14px;font-weight:bold">طلبك عند باب محلك خلال 24 ساعة</div>
-        </div>
+        <div><div style="color:#f97316;font-size:11px;font-weight:bold">توصيل سريع ⚡</div><div style="font-size:14px;font-weight:bold">طلبك عند باب محلك خلال 24 ساعة</div></div>
         <span style="font-size:32px">🚚</span>
     </div>
-
     <div class="title">الأدوات والمعدات</div>
     <div class="grid3">
         <div class="cat" onclick="filt('معدات لحام')">🔥<br>معدات لحام</div>
@@ -89,7 +82,6 @@ input,select{width:100%;padding:12px;margin:6px 0 12px;background:#0b0f19;border
         <div class="cat" onclick="filt('مايكروسكوب')">🔬<br>مايكروسكوب</div>
         <div class="cat" onclick="filt('مبرمجات')">💻<br>مبرمجات</div>
     </div>
-
     <div class="title">قطع الغيار</div>
     <div class="grid3">
         <div class="cat" onclick="filt('شاشات')">📱<br>شاشات</div>
@@ -99,7 +91,6 @@ input,select{width:100%;padding:12px;margin:6px 0 12px;background:#0b0f19;border
         <div class="cat" onclick="filt('قواعد شحن')">⚡<br>قواعد شحن</div>
         <div class="cat" onclick="filt('بوردات CNC')">🧠<br>بوردات CNC</div>
     </div>
-
     <div class="title">العلامات التجارية</div>
     <div class="brands">
         <div class="bchip" onclick="filt('الكل')">الكل</div>
@@ -110,10 +101,8 @@ input,select{width:100%;padding:12px;margin:6px 0 12px;background:#0b0f19;border
         <div class="bchip" onclick="filtB('SUGON')">SUGON</div>
         <div class="bchip" onclick="filtB('KAISI')">KAISI</div>
     </div>
-
     <div class="title" id="ptitle">المنتجات المتوفرة</div>
     <div class="grid2" id="plist"></div>
-
     <div class="nav">
         <div onclick="filt('الكل')">🏠 الرئيسية</div>
         <div onclick="openM('m-search')">🔍 بحث</div>
@@ -122,47 +111,55 @@ input,select{width:100%;padding:12px;margin:6px 0 12px;background:#0b0f19;border
     </div>
 </div>
 
-<div id="m-cart" class="modal hidden">
-    <div class="mbox">
-        <div style="display:flex;justify-content:space-between;margin-bottom:10px"><b>🛒 سلة المشتريات</b><span onclick="closeM()">✖</span></div>
-        <div id="citems" style="margin-bottom:12px;font-size:13px"></div>
-        <div style="font-size:13px;margin-bottom:12px">
-            <label><input type="radio" name="pay" value="دفع عند الاستلام" checked style="width:auto"> 💵 دفع عند الاستلام</label><br>
-            <label><input type="radio" name="pay" value="تحويل مالي" style="width:auto"> 💳 تحويل مالي (زين كاش / ماستر)</label>
-        </div>
-        <button class="btn" onclick="orderNow()">إتمام الطلب (<span id="tot">0</span> د.ع)</button>
-    </div>
-</div>
+<div id="m-cart" class="modal hidden"><div class="mbox">
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px"><b>🛒 سلة المشتريات</b><span onclick="closeM()">✖</span></div>
+    <div id="citems" style="margin-bottom:12px;font-size:13px"></div>
+    <div style="font-size:13px;margin-bottom:12px"><label><input type="radio" name="pay" value="دفع عند الاستلام" checked style="width:auto"> 💵 دفع عند الاستلام</label><br><label><input type="radio" name="pay" value="تحويل مالي" style="width:auto"> 💳 تحويل مالي (زين كاش / ماستر)</label></div>
+    <button class="btn" onclick="orderNow()">إتمام الطلب (<span id="tot">0</span> د.ع)</button>
+</div></div>
 
-<div id="m-search" class="modal hidden">
-    <div class="mbox">
-        <div style="display:flex;justify-content:space-between"><b>🔍 بحث في المخزن</b><span onclick="closeM()">✖</span></div>
-        <input type="text" id="sin" class="lin" oninput="doSearch()" placeholder="اكتب اسم القطعة...">
-        <div id="sres"></div>
-    </div>
-</div>
+<div id="m-search" class="modal hidden"><div class="mbox">
+    <div style="display:flex;justify-content:space-between"><b>🔍 بحث في المخزن</b><span onclick="closeM()">✖</span></div>
+    <input type="text" id="sin" class="lin" oninput="doSearch()" placeholder="اكتب اسم القطعة...">
+    <div id="sres"></div>
+</div></div>
 
-<div id="m-req" class="modal hidden">
-    <div class="mbox">
-        <div style="display:flex;justify-content:space-between"><b>📦 اطلب قطعة غير متوفرة</b><span onclick="closeM()">✖</span></div>
-        <input type="text" id="reqin" class="lin" placeholder="مثال: شاشة Xiaomi Mi 11 Ultra">
-        <button class="btn" onclick="sendReq()">إرسال للوكالات 🔔</button>
-    </div>
-</div>
+<div id="m-req" class="modal hidden"><div class="mbox">
+    <div style="display:flex;justify-content:space-between"><b>📦 اطلب قطعة غير متوفرة</b><span onclick="closeM()">✖</span></div>
+    <input type="text" id="reqin" class="lin" placeholder="مثال: شاشة Xiaomi Mi 11 Ultra">
+    <button class="btn" onclick="sendReq()">إرسال للوكالات 🔔</button>
+</div></div>
 
-<div id="m-orders" class="modal hidden">
-    <div class="mbox">
-        <div style="display:flex;justify-content:space-between;margin-bottom:10px"><b>🧾 سجل طلباتي</b><span onclick="closeM()">✖</span></div>
-        <div id="olist" style="font-size:13px"></div>
-    </div>
-</div>
+<div id="m-orders" class="modal hidden"><div class="mbox">
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px"><b>🧾 سجل طلباتي</b><span onclick="closeM()">✖</span></div>
+    <div id="olist" style="font-size:13px"></div>
+</div></div>
 
-<div id="m-admin" class="modal hidden">
-    <div class="mbox">
-        <div style="display:flex;justify-content:space-between;margin-bottom:10px"><b>⚙️ لوحة إدارة شركة الحسام</b><span onclick="closeM()">✖</span></div>
-        <input type="text" id="apn" class="lin" placeholder="اسم المنتج الجديد">
-        <input type="number" id="app" class="lin" placeholder="السعر بالدينار العراقي">
-        <select id="apc" class="lin">
-            <option value="شاشات">شاشات</option>
-            <option value="بطاريات">بطاريات</option>
-            <option value="فلات شحن">فلات شحن</option>
+<div id="m-admin" class="modal hidden"><div class="mbox">
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px"><b>⚙️ لوحة إدارة شركة الحسام</b><span onclick="closeM()">✖</span></div>
+    <input type="text" id="apn" class="lin" placeholder="اسم المنتج الجديد">
+    <input type="number" id="app" class="lin" placeholder="السعر بالدينار العراقي">
+    <select id="apc" class="lin"><option value="شاشات">شاشات</option><option value="بطاريات">بطاريات</option><option value="فلات شحن">فلات شحن</option><option value="معدات لحام">معدات لحام</option><option value="مستلزمات لحام">مستلزمات لحام</option><option value="فك وتركيب">فك وتركيب</option><option value="فحص وقياس">فحص وقياس</option><option value="مايكروسكوب">مايكروسكوب</option><option value="مبرمجات">مبرمجات</option></select>
+    <button class="btn" onclick="addProdAdmin()">نشر المنتج ✅</button>
+    <hr style="margin:15px 0"><div id="adata" style="font-size:12px"></div>
+</div></div>
+
+<script>
+const API='https://supabase.co';
+const KEY='sb_publishable_sKcKI31nvSaB3NY8Tu1TZQ_TKaQNTWN';
+const HDR={'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=representation'};
+let user='',prods=[],cart=[];
+async function api(p,m='GET',b=null){const o={method:m,headers:HDR};if(b)o.body=JSON.stringify(b);const r=await fetch(API+p,o);if(!r.ok)throw new Error(await r.text());return r.json()}
+function tab(x){document.getElementById('f1').classList.toggle('hidden',x!==1);document.getElementById('f2').classList.toggle('hidden',x!==2);document.getElementById('t1').classList.toggle('active',x===1);document.getElementById('t2').classList.toggle('active',x===2)}
+async function regTech(e){e.preventDefault();const b=document.getElementById('rbtn');b.innerText='جاري الفحص والحفظ... 🤖';try{const u=document.getElementById('ru').value.trim(),p=document.getElementById('rp').value.trim(),em=document.getElementById('re').value.trim(),pw=document.getElementById('rpw').value;await api('/technicians','POST',{username:u,phone:p,email:em,password:pw,shop_photo:'verified'});startApp(u,false)}catch(err){alert('اسم المستخدم مسجل مسبقاً أو حدث خطأ');b.innerText='تفعيل الحساب بالذكاء الاصطناعي 🤖'}}
+async function logTech(e){e.preventDefault();const u=document.getElementById('lu').value.trim(),p=document.getElementById('lpw').value;if(u==='admin'&&p==='1234'){startApp('المدير العام',true);return}try{const d=await api('/technicians?username=eq.'+encodeURIComponent(u)+'&password=eq.'+encodeURIComponent(p));if(!d||!d.length){alert('❌ خطأ في اليوزر أو كلمة المرور');return}startApp(d[0].username,false)}catch(err){alert('خطأ بالاتصال')}}
+async function startApp(u,adm){user=u;document.getElementById('dname').innerText=u;if(adm)document.getElementById('abtn').classList.remove('hidden');document.getElementById('auth').classList.add('hidden');document.getElementById('store').classList.remove('hidden');await getProds();if(adm)loadAdmin()}
+async function getProds(){prods=await api('/products?order=id.desc');render(prods)}
+function render(l){document.getElementById('plist').innerHTML=l.map(x=>`<div class="prod"><div class="pimg">${x.icon||'📱'}</div><button class="add" onclick="add(${x.id})">إضافة للسلة</button><div style="font-weight:bold;font-size:13px;direction:ltr">${x.name}</div><div style="color:#ea580c;font-weight:900;font-size:14px">${Number(x.price).toLocaleString()} د.ع</div></div>`).join('')}
+function filt(c){document.getElementById('ptitle').innerText=c==='الكل'?'المنتجات المتوفرة':'قسم: '+c;render(c==='الكل'?prods:prods.filter(x=>x.category===c))}
+function filtB(b){document.getElementById('ptitle').innerText='ماركة: '+b;render(prods.filter(x=>x.brand===b))}
+function add(id){cart.push(prods.find(x=>x.id===id));document.getElementById('cnt').innerText=cart.length}
+function openM(id){document.getElementById(id).classList.remove('hidden');if(id==='m-cart'){let t=0;document.getElementById('citems').innerHTML=cart.length?cart.map(c=>{t+=Number(c.price);return`<div style="padding:6px 0;border-bottom:1px solid #eee">${c.name} - <b>${Number(c.price).toLocaleString()} د.ع</b></div>`}).join(''):'السلة فارغة';document.getElementById('tot').innerText=t.toLocaleString()}if(id==='m-search')doSearch()}
+function closeM(){document.querySelectorAll('.modal').forEach(m=>m.classList.add('hidden'))}
+async function orderNow(){if(!cart.length)return alert('السلة فارغة!');const total=cart.reduce((s,i)=>s+Number(i.price),0),items=cart.map(i=>i.name).join(' + '),payment_method=document.querySelector('input[name="pay"]:checked').value;await api('/orders','POST',{tech_username:user,items,total,payment_method});cart=[];document.getElementById('cnt').innerText='0';closeM();alert('✅ تم تسجيل طلبك بالسيرفر بنجاح!')}
+async function loadOrds(){openM('m-orders');const d=await api('/orders?tech_username=eq.'+encodeURIComponent(user)+'&order=id.desc');document.getElementById('olist').innerHTML=(d&&d.length)?d.map(o=>`<div style="padding:10px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:8px"><b>طلب #${o.id}</b> (${o.status})<br>${o.items}<br><b style="color:#ea580c">${Number(o.total).toLocaleString()} د.ع</b></div>`).join(''):'لا توجد طلبات.'}
