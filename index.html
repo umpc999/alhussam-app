@@ -8,67 +8,65 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:radial-gradient(circle at top right,#172554,#090d16 55%,#05070c);color:#f8fafc;min-height:100vh;padding-bottom:95px;overflow-x:hidden}
 .hidden{display:none!important}
-@keyframes popIn{from{opacity:0;transform:scale(0.94) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
-@keyframes floatLogo{0%,100%{transform:translateY(0);box-shadow:0 0 22px rgba(56,189,248,0.4)}50%{transform:translateY(-5px);box-shadow:0 0 32px rgba(245,158,11,0.6)}}
-@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes popIn{from{opacity:0;transform:scale(0.96) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes floatLogo{0%,100%{transform:translateY(0);box-shadow:0 0 20px rgba(56,189,248,0.4)}50%{transform:translateY(-5px);box-shadow:0 0 30px rgba(245,158,11,0.6)}}
 
 #auth{min-height:100vh;padding:24px 18px;max-width:480px;margin:0 auto;display:flex;flex-direction:column;justify-content:center}
-.logo{width:110px;height:110px;border-radius:50%;border:3px solid #38bdf8;margin:0 auto 12px;display:block;object-fit:cover;animation:floatLogo 3.5s ease-in-out infinite}
-.tabs{display:flex;background:rgba(15,23,42,0.8);padding:5px;border-radius:14px;margin:18px 0;border:1px solid rgba(56,189,248,0.25)}
+.logo{width:105px;height:105px;border-radius:50%;border:3px solid #38bdf8;margin:0 auto 12px;display:block;object-fit:cover;animation:floatLogo 3.5s ease-in-out infinite}
+.tabs{display:flex;background:rgba(15,23,42,0.85);padding:5px;border-radius:14px;margin:16px 0;border:1px solid rgba(56,189,248,0.25)}
 .tab{flex:1;padding:11px;border:none;background:none;color:#94a3b8;font-weight:800;border-radius:10px;cursor:pointer;transition:0.3s}
-.tab.active{background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff;box-shadow:0 4px 15px rgba(56,189,248,0.4)}
-.card{background:rgba(15,23,42,0.75);backdrop-filter:blur(14px);padding:20px;border-radius:20px;border:1px solid rgba(255,255,255,0.1);animation:popIn 0.4s ease}
-input,select{width:100%;padding:13px;margin:6px 0 14px;background:rgba(5,7,12,0.85);border:1px solid #1e293b;border-radius:12px;color:#fff;font-size:14px;outline:none;transition:0.25s}
-input:focus,select:focus{border-color:#38bdf8;box-shadow:0 0 12px rgba(56,189,248,0.25)}
-.btn{width:100%;padding:14px;background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border:none;border-radius:14px;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 6px 20px rgba(37,99,235,0.4);transition:0.2s}
-.btn:active{transform:scale(0.96)}
+.tab.active{background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff}
+.card{background:rgba(15,23,42,0.85);backdrop-filter:blur(14px);padding:20px;border-radius:20px;border:1px solid rgba(255,255,255,0.1);animation:popIn 0.35s ease}
+input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;background:rgba(5,7,12,0.9);border:1px solid #1e293b;border-radius:12px;color:#fff;font-size:14px;outline:none}
+input:focus,textarea:focus{border-color:#38bdf8}
+.btn{width:100%;padding:13px;background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border:none;border-radius:13px;font-weight:800;font-size:14px;cursor:pointer}
+.btn-gold{background:linear-gradient(135deg,#f59e0b,#d97706);color:#000}
+.btn-red{background:#dc2626;color:#fff;padding:6px 10px;border:none;border-radius:8px;font-size:11px;font-weight:bold;cursor:pointer}
 
 .wrap{max-width:480px;margin:0 auto}
-.head{background:rgba(9,13,22,0.85);backdrop-filter:blur(16px);padding:15px 16px;border-bottom:1px solid rgba(56,189,248,0.2);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+.head{background:rgba(9,13,22,0.9);backdrop-filter:blur(16px);padding:14px 16px;border-bottom:1px solid rgba(56,189,248,0.2);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
 .h-user{display:flex;align-items:center;gap:10px}
-.h-logo{width:42px;height:42px;border-radius:50%;border:2px solid #38bdf8;object-fit:cover}
-.icon-btn{background:rgba(30,41,59,0.8);border:1px solid rgba(56,189,248,0.3);color:#fff;padding:9px 13px;border-radius:12px;font-size:16px;cursor:pointer;position:relative}
-.badge-cnt{position:absolute;top:-5px;right:-5px;background:#f59e0b;color:#000;font-size:11px;width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900}
+.h-logo{width:40px;height:40px;border-radius:50%;border:2px solid #38bdf8;object-fit:cover}
+.icon-btn{background:rgba(30,41,59,0.8);border:1px solid rgba(56,189,248,0.3);color:#fff;padding:8px 12px;border-radius:12px;font-size:16px;cursor:pointer;position:relative}
+.badge-cnt{position:absolute;top:-5px;right:-5px;background:#f59e0b;color:#000;font-size:11px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900}
 
-/* السلايدر المتحرك */
-.slider-wrap{padding:16px 16px 6px}
-.slider{background:linear-gradient(135deg,rgba(2,132,199,0.35),rgba(15,23,42,0.9),rgba(245,158,11,0.25));backdrop-filter:blur(12px);border:1px solid rgba(56,189,248,0.45);border-radius:22px;padding:18px;display:flex;justify-content:space-between;align-items:center;min-height:110px;transition:0.4s;box-shadow:0 12px 28px rgba(0,0,0,0.5)}
-.s-tag{background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#000;font-size:10px;padding:3px 10px;border-radius:20px;font-weight:900;display:inline-block;margin-bottom:6px}
-.dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
-.dot{width:7px;height:7px;border-radius:50%;background:#334155;transition:0.3s}
-.dot.active{width:22px;border-radius:10px;background:#38bdf8}
+.slider-wrap{padding:14px 16px 6px}
+.slider{position:relative;height:150px;border-radius:20px;overflow:hidden;border:1px solid rgba(56,189,248,0.45);background:linear-gradient(135deg,#0f172a,#1e3a8a);display:flex;align-items:center;padding:18px}
+.slider-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.45;transition:0.5s}
+.slider-content{position:relative;z-index:2;max-width:80%}
+.s-tag{background:#f59e0b;color:#000;font-size:10px;padding:3px 9px;border-radius:20px;font-weight:900;display:inline-block;margin-bottom:5px}
 
-/* بطاقات الأقسام الزجاجية */
-.sec-t{padding:14px 16px 8px;font-weight:900;font-size:15px;color:#e0f2fe;display:flex;justify-content:space-between;align-items:center}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px 10px}
-.cat{background:rgba(15,23,42,0.7);backdrop-filter:blur(10px);padding:15px 6px;border-radius:18px;text-align:center;border:1px solid rgba(56,189,248,0.18);font-size:12px;font-weight:800;cursor:pointer;transition:0.25s;animation:popIn 0.45s ease}
-.cat:hover,.cat:active{border-color:#38bdf8;background:rgba(2,132,199,0.25);transform:translateY(-4px) scale(1.02);box-shadow:0 8px 20px rgba(56,189,248,0.25)}
-.cat-ico{font-size:28px;display:block;margin-bottom:6px}
+.ai-tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 16px}
+.tool-box{background:linear-gradient(135deg,rgba(15,23,42,0.9),rgba(30,58,138,0.45));border:1px solid rgba(56,189,248,0.35);border-radius:16px;padding:14px;cursor:pointer}
 
-.brands{display:flex;gap:8px;overflow-x:auto;padding:0 16px 14px;scrollbar-width:none}
-.bchip{background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.25);color:#bae6fd;padding:8px 16px;border-radius:12px;font-weight:800;font-size:12px;white-space:nowrap;cursor:pointer;transition:0.2s}
-.bchip:active{background:#38bdf8;color:#000}
+.sec-t{padding:12px 16px 6px;font-weight:900;font-size:14px;color:#e0f2fe;display:flex;justify-content:space-between}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:0 16px 10px}
+.cat{background:rgba(15,23,42,0.75);padding:13px 5px;border-radius:16px;text-align:center;border:1px solid rgba(56,189,248,0.18);font-size:11px;font-weight:800;cursor:pointer}
+.cat-ico{font-size:25px;display:block;margin-bottom:5px}
 
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
-.prod{background:rgba(15,23,42,0.8);backdrop-filter:blur(10px);padding:12px;border-radius:18px;border:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;justify-content:space-between;transition:0.25s;animation:popIn 0.4s ease}
-.prod:hover{border-color:#38bdf8}
-.pimg{height:90px;background:rgba(5,7,12,0.7);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:10px;border:1px solid rgba(56,189,248,0.15)}
-.add{width:100%;padding:9px;background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff;border:none;border-radius:10px;font-weight:800;font-size:12px;margin-top:8px;cursor:pointer}
-.add:active{transform:scale(0.95)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:0 16px}
+.prod{background:rgba(15,23,42,0.85);padding:11px;border-radius:16px;border:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;justify-content:space-between}
+.pimg{height:105px;background:#05070c;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:36px;margin-bottom:8px;overflow:hidden}
+.pimg img{width:100%;height:100%;object-fit:cover}
+.add{width:100%;padding:8px;background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff;border:none;border-radius:9px;font-weight:800;font-size:12px;margin-top:8px;cursor:pointer}
 
-.nav{position:fixed;bottom:12px;left:12px;right:12px;max-width:456px;margin:0 auto;background:rgba(9,13,22,0.92);backdrop-filter:blur(16px);border:1px solid rgba(56,189,248,0.35);border-radius:22px;display:flex;justify-content:space-around;padding:10px 0;font-size:11px;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,0.8)}
-.nav div{display:flex;flex-direction:column;align-items:center;gap:3px;color:#94a3b8;font-weight:800;cursor:pointer}
-.nav div:active{color:#38bdf8}
+.nav{position:fixed;bottom:10px;left:12px;right:12px;max-width:456px;margin:0 auto;background:rgba(9,13,22,0.95);backdrop-filter:blur(16px);border:1px solid rgba(56,189,248,0.35);border-radius:22px;display:flex;justify-content:space-around;padding:9px 0;font-size:10px;z-index:30}
+.nav div{display:flex;flex-direction:column;align-items:center;gap:2px;color:#94a3b8;font-weight:800;cursor:pointer}
+.nav div.active{color:#38bdf8}
 
-.modal{position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;z-index:50}
-.mbox{background:#0f172a;color:#fff;width:100%;max-width:480px;border-top:2px solid #38bdf8;border-radius:26px 26px 0 0;padding:22px;max-height:85vh;overflow-y:auto;animation:popIn 0.3s ease}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.82);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.mbox{background:#0f172a;color:#fff;width:100%;max-width:480px;border-top:2px solid #38bdf8;border-radius:24px 24px 0 0;padding:20px;max-height:88vh;overflow-y:auto;animation:popIn 0.25s ease}
+.chat-b{background:#1e293b;padding:11px 14px;border-radius:14px;margin-bottom:8px;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.chat-u{background:#0284c7;margin-right:30px}
+.info-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #1e293b;font-size:13px}
+.admin-item{display:flex;justify-content:space-between;align-items:center;background:#05070c;padding:9px 12px;border-radius:10px;margin-bottom:6px;border:1px solid #1e293b;font-size:12px}
 </style>
 </head>
 <body>
 <div id="auth">
     <img src="image_9e9f8e8c.jpg" class="logo" alt="لوجو">
     <h2 style="text-align:center;font-weight:900;color:#e0f2fe">شركة الحسام للاتصالات العامة</h2>
-    <p style="text-align:center;font-size:12px;color:#38bdf8;margin-top:4px">المنصة الذكية لتجهيز فنيي الصيانة</p>
+    <p style="text-align:center;font-size:12px;color:#38bdf8;margin-top:4px">المنصة الذكية لفنيي الصيانة والسيرفرات</p>
     <div class="tabs">
         <button id="t1" class="tab active" onclick="tab(1)">حساب فني جديد</button>
         <button id="t2" class="tab" onclick="tab(2)">تسجيل الدخول</button>
@@ -79,13 +77,13 @@ input:focus,select:focus{border-color:#38bdf8;box-shadow:0 0 12px rgba(56,189,24
         <input type="email" id="re" required placeholder="البريد الإلكتروني">
         <input type="password" id="rpw" required placeholder="كلمة المرور">
         <label style="font-size:12px;color:#94a3b8">صورة واجهة المحل (للتحقق بالذكاء الاصطناعي):</label>
-        <input type="file" accept="image/*" required style="padding:9px">
+        <input type="file" accept="image/*" required style="padding:8px">
         <button type="submit" id="rbtn" class="btn">تفعيل الحساب بالذكاء الاصطناعي 🤖</button>
     </form>
     <form id="f2" class="card hidden" onsubmit="logTech(event)">
         <input type="text" id="lu" required placeholder="اسم المستخدم (اليوزر)">
         <input type="password" id="lpw" required placeholder="كلمة المرور">
-        <button type="submit" id="lbtn" class="btn">دخول للمتجر</button>
+        <button type="submit" class="btn">دخول للمتجر</button>
     </form>
 </div>
 
@@ -95,28 +93,50 @@ input:focus,select:focus{border-color:#38bdf8;box-shadow:0 0 12px rgba(56,189,24
             <img src="image_9e9f8e8c.jpg" class="h-logo" alt="لوجو">
             <div>
                 <div style="font-weight:800;font-size:14px">مرحباً، <span id="dname" style="color:#38bdf8">Kazem</span> 👋</div>
-                <div style="font-size:11px;color:#4ade80">● حساب فني معتمد</div>
+                <div style="font-size:10px;color:#4ade80">● فني صيانة معتمد</div>
             </div>
         </div>
         <div style="display:flex;gap:8px">
-            <button id="abtn" class="hidden" onclick="openM('m-admin')" style="background:#f59e0b;border:none;color:#000;padding:8px 11px;border-radius:12px;font-size:12px;font-weight:900">⚙️ الإدارة</button>
+            <button id="abtn" class="hidden" onclick="openAdmin()" style="background:#f59e0b;border:none;color:#000;padding:7px 10px;border-radius:11px;font-size:11px;font-weight:900">⚙️ الإدارة</button>
             <button class="icon-btn" onclick="openM('m-cart')">🛒<span id="cnt" class="badge-cnt">0</span></button>
         </div>
     </div>
 
     <div class="slider-wrap">
         <div class="slider">
-            <div>
-                <span class="s-tag" id="sl-tag">توصيل فوري ⚡</span>
-                <h3 id="sl-title" style="font-size:15px;font-weight:900">طلبك عند باب محلك خلال 24 ساعة</h3>
-                <p id="sl-sub" style="font-size:11px;color:#bae6fd;margin-top:4px">توصيل سريع وآمن لجميع محافظات العراق</p>
+            <img id="sl-img" src="image_9e9f8e8c.jpg" class="slider-bg" alt="عرض">
+            <div class="slider-content">
+                <span class="s-tag">عروض الحسام ⚡</span>
+                <h3 id="sl-title" style="font-size:15px;font-weight:900">تجهيز متكامل لفنيي الصيانة</h3>
+                <p id="sl-sub" style="font-size:11px;color:#e0f2fe;margin-top:3px">شاشات وكالة، عدد صيانة، وتفعيل بوكسات</p>
             </div>
-            <span id="sl-ico" style="font-size:42px">🚚</span>
         </div>
-        <div class="dots"><div class="dot active" id="d0"></div><div class="dot" id="d1"></div><div class="dot" id="d2"></div></div>
     </div>
 
-    <div class="sec-t"><span>🛠️ قسم العدد والمعدات</span><span style="font-size:11px;color:#38bdf8">طب وتختار</span></div>
+    <div class="ai-tools-grid">
+        <div class="tool-box" onclick="openM('m-panic')">
+            <div style="font-size:25px">🍏🔍</div>
+            <div style="font-weight:900;font-size:13px;color:#38bdf8;margin-top:4px">فحص ريستات آيفون</div>
+            <div style="font-size:10px;color:#94a3b8">تحليل Panic Log بالذكاء</div>
+        </div>
+        <div class="tool-box" onclick="openM('m-ai')">
+            <div style="font-size:25px">🤖💬</div>
+            <div style="font-weight:900;font-size:13px;color:#f59e0b;margin-top:4px">المساعد الذكي AI</div>
+            <div style="font-size:10px;color:#94a3b8">بدائل آيسيات وحلول أعطال</div>
+        </div>
+    </div>
+
+    <div class="sec-t"><span>🔐 البوكسات وتفعيل الأدوات والسيرفرات</span></div>
+    <div class="grid3">
+        <div class="cat" onclick="reqTool('UnlockTool')"><span class="cat-ico">🔓</span>UnlockTool</div>
+        <div class="cat" onclick="reqTool('Borneo Schematics')"><span class="cat-ico">📐</span>Borneo</div>
+        <div class="cat" onclick="reqTool('Chimera Tool')"><span class="cat-ico">🦁</span>Chimera</div>
+        <div class="cat" onclick="reqTool('DFT Pro Tool')"><span class="cat-ico">⚡</span>DFT Pro</div>
+        <div class="cat" onclick="reqTool('Z3X Box')"><span class="cat-ico">📦</span>Z3X Box</div>
+        <div class="cat" onclick="reqTool('UMT Pro')"><span class="cat-ico">🛠️</span>UMT Pro</div>
+    </div>
+
+    <div class="sec-t"><span>🛠️ العدد والمعدات</span><span style="font-size:11px;color:#38bdf8">طب وتختار</span></div>
     <div class="grid3">
         <div class="cat" onclick="openCat('معدات لحام','🔥')"><span class="cat-ico">🔥</span>معدات لحام</div>
         <div class="cat" onclick="openCat('مستلزمات لحام','🧪')"><span class="cat-ico">🧪</span>مستلزمات لحام</div>
@@ -126,7 +146,7 @@ input:focus,select:focus{border-color:#38bdf8;box-shadow:0 0 12px rgba(56,189,24
         <div class="cat" onclick="openCat('مبرمجات','💻')"><span class="cat-ico">💻</span>مبرمجات</div>
     </div>
 
-    <div class="sec-t"><span>📱 قسم قطع الغيار</span><span style="font-size:11px;color:#f59e0b">وكالة ودرجة أولى</span></div>
+    <div class="sec-t"><span>📱 قطع الغيار</span><span style="font-size:11px;color:#f59e0b">وكالة ودرجة أولى</span></div>
     <div class="grid3">
         <div class="cat" onclick="openCat('شاشات','📱')"><span class="cat-ico">📱</span>شاشات</div>
         <div class="cat" onclick="openCat('بطاريات','🔋')"><span class="cat-ico">🔋</span>بطاريات</div>
@@ -136,30 +156,93 @@ input:focus,select:focus{border-color:#38bdf8;box-shadow:0 0 12px rgba(56,189,24
         <div class="cat" onclick="openCat('بوردات CNC','🧠')"><span class="cat-ico">🧠</span>بوردات CNC</div>
     </div>
 
-    <div class="sec-t"><span>🏷️ الماركات العالمية</span></div>
-    <div class="brands">
-        <div class="bchip" onclick="render(prods)">الكل</div>
-        <div class="bchip" onclick="filtB('MECHANIC')">MECHANIC</div>
-        <div class="bchip" onclick="filtB('YAXUN')">YAXUN</div>
-        <div class="bchip" onclick="filtB('AIDA')">AIDA</div>
-        <div class="bchip" onclick="filtB('RELIFE')">RELIFE</div>
-        <div class="bchip" onclick="filtB('SUGON')">SUGON</div>
-        <div class="bchip" onclick="filtB('KAISI')">KAISI</div>
-    </div>
-
-    <div class="sec-t"><span id="ptitle">✨ أحدث البضاعة الواصلة</span></div>
+    <div class="sec-t"><span>✨ أحدث البضاعة الواصلة</span></div>
     <div class="grid2" id="plist"></div>
 
     <div class="nav">
-        <div onclick="render(prods);document.getElementById('ptitle').innerText='✨ أحدث البضاعة الواصلة'"><span style="font-size:18px">🏠</span>الرئيسية</div>
-        <div onclick="openM('m-search')"><span style="font-size:18px">🔍</span>بحث</div>
-        <div onclick="loadOrds()"><span style="font-size:18px">🧾</span>طلباتي</div>
-        <div onclick="openM('m-req')"><span style="font-size:18px">📦</span>اطلب قطعة</div>
+        <div class="active" onclick="closeM()"><span style="font-size:17px">🏠</span>الرئيسية</div>
+        <div onclick="openM('m-search')"><span style="font-size:17px">🔍</span>بحث</div>
+        <div onclick="openM('m-panic')"><span style="font-size:17px">🍏</span>فحص ريستارت</div>
+        <div onclick="loadOrds()"><span style="font-size:17px">🧾</span>طلباتي</div>
+        <div onclick="openProfile()"><span style="font-size:17px">👤</span>حسابي</div>
     </div>
 </div>
 
+<div id="m-panic" class="modal hidden"><div class="mbox">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3 style="color:#38bdf8">🍏 فاحص ريستات الآيفون (Panic Log)</h3><span onclick="closeM()" style="font-size:20px">✖</span></div>
+    <textarea id="panic-in" rows="4" placeholder="الصق نص كود Panic Full هنا..."></textarea>
+    <button id="panic-btn" class="btn" onclick="analyzePanic()">🔍 تحليل العطل بالذكاء الاصطناعي</button>
+    <div id="panic-res" class="chat-b hidden" style="margin-top:12px;border:1px solid #38bdf8"></div>
+</div></div>
+
+<div id="m-ai" class="modal hidden"><div class="mbox">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3 style="color:#f59e0b">🤖 المساعد الذكي - شركة الحسام</h3><span onclick="closeM()" style="font-size:20px">✖</span></div>
+    <div id="ai-chat-box" style="max-height:250px;overflow-y:auto;margin-bottom:10px">
+        <div class="chat-b">أهلاً بك يا هندسة! اسألني عن أي عطل هاردوير أو بدائل آيسيات.</div>
+    </div>
+    <div style="display:flex;gap:8px">
+        <input type="text" id="ai-in" placeholder="اكتب سؤالك هنا..." style="margin:0">
+        <button id="ai-send-btn" class="btn" style="width:75px" onclick="askAI()">إرسال</button>
+    </div>
+</div></div>
+
+<div id="m-prof" class="modal hidden"><div class="mbox">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="color:#38bdf8">👤 ملف ومعلومات الفني</h3><span onclick="closeM()" style="font-size:20px">✖</span></div>
+    <div style="background:#05070c;padding:14px;border-radius:16px;border:1px solid #1e293b;margin-bottom:14px">
+        <div class="info-row"><span style="color:#94a3b8">اسم المستخدم:</span><b id="p-user">-</b></div>
+        <div class="info-row"><span style="color:#94a3b8">رقم الهاتف:</span><b id="p-phone" dir="ltr">-</b></div>
+        <div class="info-row"><span style="color:#94a3b8">البريد الإلكتروني:</span><b id="p-email">-</b></div>
+        <div class="info-row"><span style="color:#94a3b8">فئة الحساب:</span><b style="color:#f59e0b">جملة الفنيين VIP</b></div>
+        <div class="info-row" style="border:none"><span style="color:#94a3b8">عدد الطلبات:</span><b id="p-ord-cnt">0</b></div>
+    </div>
+    <button class="btn btn-gold" onclick="closeM();openM('m-req')" style="margin-bottom:8px">📦 طلب قطعة نادرة من الوكالات</button>
+    <button class="btn" style="background:#334155" onclick="location.reload()">تسجيل الخروج</button>
+</div></div>
+<div id="m-admin" class="modal hidden"><div class="mbox">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="color:#f59e0b">⚙️ لوحة تحكم المدير العام</h3><span onclick="closeM()" style="font-size:20px">✖</span></div>
+    
+    <div style="background:#05070c;padding:12px;border-radius:14px;border:1px solid #1e293b;margin-bottom:14px">
+        <h4 style="color:#38bdf8;margin-bottom:8px">➕ إضافة قطعة / غرض جديد مع صورة:</h4>
+        <input type="text" id="apn" placeholder="اسم القطعة أو الأداة">
+        <input type="number" id="app" placeholder="السعر بالدينار العراقي">
+        <select id="apc">
+            <option value="شاشات">شاشات</option>
+            <option value="بطاريات">بطاريات</option>
+            <option value="فلات شحن">فلات شحن</option>
+            <option value="ازرار بور">ازرار بور</option>
+            <option value="قواعد شحن">قواعد شحن</option>
+            <option value="بوردات CNC">بوردات CNC</option>
+            <option value="معدات لحام">معدات لحام</option>
+            <option value="مستلزمات لحام">مستلزمات لحام</option>
+            <option value="فك وتركيب">فك وتركيب</option>
+            <option value="فحص وقياس">فحص وقياس</option>
+            <option value="مايكروسكوب">مايكروسكوب</option>
+            <option value="مبرمجات">مبرمجات</option>
+        </select>
+        <label style="font-size:11px;color:#94a3b8">صورة القطعة من الاستوديو:</label>
+        <input type="file" id="ap-img" accept="image/*" style="padding:8px">
+        <button id="ap-btn" class="btn" onclick="addProdAdmin()">نشر القطعة الآن ✅</button>
+    </div>
+
+    <div style="background:#05070c;padding:12px;border-radius:14px;border:1px solid #1e293b;margin-bottom:14px">
+        <h4 style="color:#f59e0b;margin-bottom:8px">🖼️ إضافة صورة متحركة (بنر عرض بالواجهة):</h4>
+        <input type="text" id="bn-title" placeholder="عنوان العرض (مثلاً: خصم 20% على الشاشات)">
+        <input type="text" id="bn-sub" placeholder="وصف قصير للعرض">
+        <input type="file" id="bn-img" accept="image/*" style="padding:8px">
+        <button id="bn-btn" class="btn btn-gold" onclick="addBannerAdmin()">إضافة للواجهة المتحركة 🎬</button>
+        <div id="admin-banners" style="margin-top:10px"></div>
+    </div>
+
+    <div style="background:#05070c;padding:12px;border-radius:14px;border:1px solid #1e293b;margin-bottom:14px">
+        <h4 style="color:#f87171;margin-bottom:8px">🗑️ إدارة وحذف البضاعة المنشورة:</h4>
+        <div id="admin-prods"></div>
+    </div>
+
+    <div id="adata" style="font-size:12px"></div>
+</div></div>
+
 <div id="m-cat" class="modal hidden"><div class="mbox">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 id="cat-modal-title" style="color:#38bdf8">القسم</h3><span onclick="closeM()" style="font-size:20px;cursor:pointer">✖</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 id="cat-modal-title" style="color:#38bdf8">القسم</h3><span onclick="closeM()" style="font-size:20px">✖</span></div>
     <div id="cat-modal-list" class="grid2" style="padding:0"></div>
 </div></div>
 
@@ -180,10 +263,9 @@ input:focus,select:focus{border-color:#38bdf8;box-shadow:0 0 12px rgba(56,189,24
 </div></div>
 
 <div id="m-req" class="modal hidden"><div class="mbox">
-    <div style="display:flex;justify-content:space-between"><b>📦 اطلب قطعة غير متوفرة</b><span onclick="closeM()">✖</span></div>
-    <p style="font-size:12px;color:#94a3b8;margin:6px 0">نرسل طلبك للوكالات ويصلك إشعار فور توفرها:</p>
-    <input type="text" id="reqin" placeholder="مثال: شاشة Xiaomi Mi 11 Ultra">
-    <button class="btn" onclick="sendReq()">إرسال للوكالات 🔔</button>
+    <div style="display:flex;justify-content:space-between"><b>📦 طلب قطعة أو تفعيل بوكس</b><span onclick="closeM()">✖</span></div>
+    <input type="text" id="reqin" placeholder="اكتب اسم القطعة أو السيريال للتفعيل...">
+    <button class="btn" onclick="sendReq()">إرسال الطلب الآن 🔔</button>
 </div></div>
 
 <div id="m-orders" class="modal hidden"><div class="mbox">
@@ -191,36 +273,46 @@ input:focus,select:focus{border-color:#38bdf8;box-shadow:0 0 12px rgba(56,189,24
     <div id="olist" style="font-size:13px"></div>
 </div></div>
 
-<div id="m-admin" class="modal hidden"><div class="mbox">
-    <div style="display:flex;justify-content:space-between;margin-bottom:12px"><b>⚙️ لوحة إدارة شركة الحسام</b><span onclick="closeM()">✖</span></div>
-    <input type="text" id="apn" placeholder="اسم المنتج الجديد">
-    <input type="number" id="app" placeholder="السعر بالدينار العراقي">
-    <select id="apc"><option value="شاشات">شاشات</option><option value="بطاريات">بطاريات</option><option value="فلات شحن">فلات شحن</option><option value="ازرار بور">ازرار بور</option><option value="قواعد شحن">قواعد شحن</option><option value="بوردات CNC">بوردات CNC</option><option value="معدات لحام">معدات لحام</option><option value="مستلزمات لحام">مستلزمات لحام</option><option value="فك وتركيب">فك وتركيب</option><option value="فحص وقياس">فحص وقياس</option><option value="مايكروسكوب">مايكروسكوب</option><option value="مبرمجات">مبرمجات</option></select>
-    <button class="btn" onclick="addProdAdmin()">نشر المنتج في التطبيق ✅</button>
-    <hr style="border-color:#1e293b;margin:16px 0"><div id="adata" style="font-size:12px"></div>
-</div></div>
 <script>
 const API = 'https://' + 'rhjxfiiophqzdyiyenmt' + '.supabase.co/rest/v1';
 const KEY = 'sb_publishable_sKcKI31nvSaB3NY8Tu1TZQ_TKaQNTWN';
 const HDR = {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation'};
-let user = '', prods = [], cart = [], sIdx = 0;
+const GEMINI_KEY = 'AQ.Ab8RN6KwEPiM0KC4o0ihvzEBTHgbHl-uYEHYdgP-qfHkrR53Iw';
 
-const slides = [
-  {t:'توصيل فوري ⚡', h:'طلبك عند باب محلك خلال 24 ساعة', s:'توصيل سريع وآمن لجميع محافظات العراق', i:'🚚'},
-  {t:'سيرفرات وبوكسات 💻', h:'تفعيل فوري لجميع بوكسات السوفت وير', s:'أفضل أسعار الجملة للفنيين المعتمدين', i:'🔐'},
-  {t:'خدمة الوكالات 📦', h:'أي قطعة نادرة نوفرها إلك بالطلب', s:'اطلبها من التطبيق ويوصلك إشعار من توصل', i:'🐆'}
-];
+let userObj = {username:'', phone:'-', email:'-'};
+let prods = new Array();
+let banners = new Array();
+let cart = new Array();
+let sIdx = 0;
+
+function compressImage(file) {
+  return new Promise((resolve) => {
+    if (!file) return resolve('');
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const maxW = 450;
+        const scale = Math.min(1, maxW / img.width);
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', 0.7));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
 
 setInterval(() => {
-  sIdx = (sIdx + 1) % slides.length;
-  const sl = slides[sIdx];
-  if (document.getElementById('sl-tag')) {
-    document.getElementById('sl-tag').innerText = sl.t;
-    document.getElementById('sl-title').innerText = sl.h;
-    document.getElementById('sl-sub').innerText = sl.s;
-    document.getElementById('sl-ico').innerText = sl.i;
-    [0, 1, 2].forEach(k => document.getElementById('d' + k).classList.toggle('active', k === sIdx));
-  }
+  if (!banners.length) return;
+  sIdx = (sIdx + 1) % banners.length;
+  const b = banners[sIdx];
+  document.getElementById('sl-title').innerText = b.title;
+  document.getElementById('sl-sub').innerText = b.subtitle || '';
+  if (b.image_url) document.getElementById('sl-img').src = b.image_url;
 }, 3200);
 
 async function api(p, m='GET', b=null) {
@@ -228,7 +320,57 @@ async function api(p, m='GET', b=null) {
   if (b) o.body = JSON.stringify(b);
   const r = await fetch(API + p, o);
   if (!r.ok) throw new Error(await r.text());
+  if (m === 'DELETE') return true;
   return r.json();
+}
+
+async function callGemini(promptText) {
+    const url = 'https://googleapis.com' + GEMINI_KEY;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({contents: new Array({parts: new Array({text: promptText})})})
+  });
+  const data = await res.json();
+  if (data.candidates && data.candidates[0]) return data.candidates[0].content.parts[0].text;
+  throw new Error('تحقق من صلاحية مفتاح الذكاء الاصطناعي');
+}
+
+async function analyzePanic() {
+  const log = document.getElementById('panic-in').value.trim();
+  if (!log) return alert('الرجاء لصق كود الـ Panic Log أولاً!');
+  const btn = document.getElementById('panic-btn');
+  const resBox = document.getElementById('panic-res');
+  btn.innerText = 'جاري التحليل بالذكاء الاصطناعي... ⏳';
+  resBox.classList.remove('hidden');
+  resBox.innerText = 'يتم فحص السجل وتحديد القطعة العطلانة...';
+  try {
+    const prompt = "أنت خبير صيانة آيفون في العراق. حلل كود Panic Log التالي باختصار شديد باللهجة العراقية المهنية: حدد القطعة أو الفلاتة أو الآيسي المسبب للريستارت والحل العملي:\n" + log;
+    resBox.innerText = await callGemini(prompt);
+  } catch (e) {
+    resBox.innerText = '❌ خطأ: ' + e.message;
+  }
+  btn.innerText = '🔍 تحليل العطل بالذكاء الاصطناعي';
+}
+
+async function askAI() {
+  const inp = document.getElementById('ai-in');
+  const q = inp.value.trim();
+  if (!q) return;
+  const box = document.getElementById('ai-chat-box');
+  box.innerHTML += `<div class="chat-b chat-u">${q}</div>`;
+  inp.value = '';
+  const btn = document.getElementById('ai-send-btn');
+  btn.innerText = '...';
+  try {
+    const prompt = "أنت مساعد ذكي لفنيي صيانة الهواتف في شركة الحسام للاتصالات بالعراق. أجب باختصار ودقة مهنية:\n" + q;
+    const reply = await callGemini(prompt);
+    box.innerHTML += `<div class="chat-b">${reply}</div>`;
+  } catch (e) {
+    box.innerHTML += `<div class="chat-b">❌ خطأ: ${e.message}</div>`;
+  }
+  btn.innerText = 'إرسال';
+  box.scrollTop = box.scrollHeight;
 }
 
 function tab(x) {
@@ -243,57 +385,62 @@ async function regTech(e) {
   const b = document.getElementById('rbtn');
   b.innerText = 'جاري التحقق والحفظ... 🤖';
   try {
-    const u = document.getElementById('ru').value.trim(), p = document.getElementById('rp').value.trim(), em = document.getElementById('re').value.trim(), pw = document.getElementById('rpw').value;
-    await api('/technicians', 'POST', {username: u, phone: p, email: em, password: pw, shop_photo: 'verified'});
-    startApp(u, false);
+    const username = document.getElementById('ru').value.trim(), phone = document.getElementById('rp').value.trim(), email = document.getElementById('re').value.trim(), password = document.getElementById('rpw').value;
+    await api('/technicians', 'POST', {username, phone, email, password, shop_photo: 'verified'});
+    startApp({username, phone, email}, false);
   } catch (err) {
     alert('اسم المستخدم مسجل مسبقاً');
     b.innerText = 'تفعيل الحساب بالذكاء الاصطناعي 🤖';
   }
 }
-
 async function logTech(e) {
   e.preventDefault();
   const u = document.getElementById('lu').value.trim(), p = document.getElementById('lpw').value;
-  if (u === 'admin' && p === '1234') { startApp('المدير العام', true); return; }
+  if (u === 'admin' && p === '1234') { startApp({username:'المدير العام (الحسام)', phone:'07700000000', email:'admin@alhussam.iq'}, true); return; }
   try {
     const d = await api('/technicians?username=eq.' + encodeURIComponent(u) + '&password=eq.' + encodeURIComponent(p));
     if (!d || !d.length) { alert('❌ خطأ في اليوزر أو كلمة المرور'); return; }
-    startApp(d[0].username, false);
+    startApp(d[0], false);
   } catch (err) { alert('خطأ بالاتصال'); }
 }
 
-async function startApp(u, adm) {
-  user = u;
-  document.getElementById('dname').innerText = u;
+async function startApp(uObj, adm) {
+  userObj = uObj;
+  document.getElementById('dname').innerText = uObj.username;
   if (adm) document.getElementById('abtn').classList.remove('hidden');
   document.getElementById('auth').classList.add('hidden');
   document.getElementById('store').classList.remove('hidden');
   await getProds();
-  if (adm) loadAdmin();
+  await getBanners();
 }
 
-async function getProds() {
-  prods = await api('/products?order=id.desc');
-  render(prods);
+async function getBanners() {
+  try {
+    banners = await api('/banners?order=id.desc');
+    if (banners.length) {
+      document.getElementById('sl-title').innerText = banners[0].title;
+      document.getElementById('sl-sub').innerText = banners[0].subtitle || '';
+      if (banners[0].image_url) document.getElementById('sl-img').src = banners[0].image_url;
+    }
+  } catch (e) {}
 }
+
+async function getProds() { prods = await api('/products?order=id.desc'); render(prods); }
 
 function cardHTML(x) {
-  return `<div class="prod"><div><div class="pimg">${x.icon || '📱'}</div><div style="font-weight:800;font-size:13px;direction:ltr;color:#f8fafc">${x.name}</div><div style="color:#f59e0b;font-weight:900;font-size:14px;margin-top:4px">${Number(x.price).toLocaleString()} د.ع</div></div><button class="add" onclick="add(${x.id})">+ إضافة للسلة</button></div>`;
+  const media = x.image_url ? `<img src="${x.image_url}" alt="${x.name}">` : (x.icon || '📦');
+  return `<div class="prod"><div><div class="pimg">${media}</div><div style="font-weight:800;font-size:13px;direction:ltr;color:#f8fafc">${x.name}</div><div style="color:#f59e0b;font-weight:900;font-size:14px;margin-top:4px">${Number(x.price).toLocaleString()} د.ع</div></div><button class="add" onclick="add(${x.id})">+ إضافة للسلة</button></div>`;
 }
 
-function render(l) {
-  document.getElementById('plist').innerHTML = l.map(cardHTML).join('');
-}
+function render(l) { document.getElementById('plist').innerHTML = l.map(cardHTML).join(''); }
 
 function openCat(c, ico) {
   const filtered = prods.filter(x => x.category === c);
   document.getElementById('cat-modal-title').innerText = ico + ' قسم: ' + c;
-  document.getElementById('cat-modal-list').innerHTML = filtered.length ? filtered.map(cardHTML).join('') : `<div style="grid-column:span 2;text-align:center;padding:20px;color:#94a3b8">لا توجد قطع مضافة حالياً في هذا القسم<br><button class="btn" style="margin-top:12px" onclick="closeM();openM('m-req')">اطلبها إلنا من الوكالات 🔔</button></div>`;
+  document.getElementById('cat-modal-list').innerHTML = filtered.length ? filtered.map(cardHTML).join('') : `<div style="grid-column:span 2;text-align:center;padding:20px;color:#94a3b8">لا توجد قطع مضافة حالياً<br><button class="btn" style="margin-top:12px" onclick="closeM();openM('m-req')">اطلبها إلنا من الوكالات 🔔</button></div>`;
   openM('m-cat');
 }
 
-function filtB(b) { document.getElementById('ptitle').innerText = '🏷️ ماركة: ' + b; render(prods.filter(x => x.brand === b)); }
 function add(id) { cart.push(prods.find(x => x.id === id)); document.getElementById('cnt').innerText = cart.length; }
 
 function openM(id) {
@@ -305,22 +452,33 @@ function openM(id) {
   }
   if (id === 'm-search') doSearch();
 }
-
 function closeM() { document.querySelectorAll('.modal').forEach(m => m.classList.add('hidden')); }
+
+async function openProfile() {
+  document.getElementById('p-user').innerText = userObj.username;
+  document.getElementById('p-phone').innerText = userObj.phone || '-';
+  document.getElementById('p-email').innerText = userObj.email || '-';
+  const d = await api('/orders?tech_username=eq.' + encodeURIComponent(userObj.username));
+  document.getElementById('p-ord-cnt').innerText = d ? d.length : 0;
+  openM('m-prof');
+}
+
+function reqTool(toolName) {
+  document.getElementById('reqin').value = 'تفعيل أداة/بوكس: ' + toolName + ' (اكتب السيريال هنا)';
+  openM('m-req');
+}
 
 async function orderNow() {
   if (!cart.length) return alert('السلة فارغة!');
   const total = cart.reduce((s, i) => s + Number(i.price), 0), items = cart.map(i => i.name).join(' + '), payment_method = document.querySelector('input[name="pay"]:checked').value;
-  await api('/orders', 'POST', {tech_username: user, items, total, payment_method});
-  cart = [];
-  document.getElementById('cnt').innerText = '0';
-  closeM();
+  await api('/orders', 'POST', {tech_username: userObj.username, items, total, payment_method});
+  cart = []; document.getElementById('cnt').innerText = '0'; closeM();
   alert('✅ تم تسجيل طلبك بنجاح!');
 }
 
 async function loadOrds() {
   openM('m-orders');
-  const d = await api('/orders?tech_username=eq.' + encodeURIComponent(user) + '&order=id.desc');
+  const d = await api('/orders?tech_username=eq.' + encodeURIComponent(userObj.username) + '&order=id.desc');
   document.getElementById('olist').innerHTML = (d && d.length) ? d.map(o => `<div style="padding:12px;background:#05070c;border:1px solid #1e293b;border-radius:12px;margin-bottom:8px"><b style="color:#38bdf8">طلب #${o.id}</b> (${o.status})<br><span style="color:#cbd5e1">${o.items}</span><br><b style="color:#f59e0b">${Number(o.total).toLocaleString()} د.ع</b></div>`).join('') : 'لا توجد طلبات مسجلة.';
 }
 
@@ -331,24 +489,57 @@ function doSearch() {
 
 async function sendReq() {
   const part_name = document.getElementById('reqin').value.trim();
-  if (!part_name) return alert('اكتب اسم القطعة');
-  await api('/special_requests', 'POST', {tech_username: user, part_name});
-  closeM();
-  alert('🔔 تم إرسال الطلب للوكالات!');
+  if (!part_name) return alert('اكتب التفاصيل أولاً');
+  await api('/special_requests', 'POST', {tech_username: userObj.username, part_name});
+  closeM(); alert('🔔 تم إرسال الطلب للوكالات والإدارة بنجاح!');
 }
+
+async function openAdmin() { openM('m-admin'); await loadAdmin(); }
 
 async function addProdAdmin() {
   const name = document.getElementById('apn').value.trim(), price = document.getElementById('app').value, category = document.getElementById('apc').value;
+  const file = document.getElementById('ap-img').files[0];
   if (!name || !price) return alert('املأ الاسم والسعر');
-  await api('/products', 'POST', {name, price: Number(price), category, brand: 'ORIGINAL', icon: '📦'});
-  alert('✅ تم نشر المنتج!');
-  await getProds();
-  loadAdmin();
+  const btn = document.getElementById('ap-btn');
+  btn.innerText = 'جاري الرفع... ⏳';
+  const image_url = await compressImage(file);
+  await api('/products', 'POST', {name, price: Number(price), category, brand: 'ORIGINAL', icon: '📦', image_url});
+  document.getElementById('apn').value = ''; document.getElementById('app').value = '';
+  btn.innerText = 'نشر القطعة الآن ✅';
+  alert('✅ تم نشر القطعة مع صورتها!');
+  await getProds(); await loadAdmin();
+}
+
+async function delProd(id) {
+  if (!confirm('حذف هذه القطعة؟')) return;
+  await api('/products?id=eq.' + id, 'DELETE');
+  await getProds(); await loadAdmin();
+}
+
+async function addBannerAdmin() {
+  const title = document.getElementById('bn-title').value.trim(), subtitle = document.getElementById('bn-sub').value.trim();
+  const file = document.getElementById('bn-img').files[0];
+  if (!title || !file) return alert('اكتب العنوان واختر صورة!');
+  const btn = document.getElementById('bn-btn');
+  btn.innerText = 'جاري الرفع... ⏳';
+  const image_url = await compressImage(file);
+  await api('/banners', 'POST', {title, subtitle, image_url});
+  document.getElementById('bn-title').value = ''; document.getElementById('bn-sub').value = '';
+  btn.innerText = 'إضافة للواجهة المتحركة 🎬';
+  alert('✅ تمت إضافة الصورة المتحركة!');
+  await getBanners(); await loadAdmin();
+}
+
+async function delBanner(id) {
+  await api('/banners?id=eq.' + id, 'DELETE');
+  await getBanners(); await loadAdmin();
 }
 
 async function loadAdmin() {
+  document.getElementById('admin-prods').innerHTML = prods.map(p => `<div class="admin-item"><span>${p.name} (${Number(p.price).toLocaleString()} د.ع)</span><button class="btn-red" onclick="delProd(${p.id})">حذف 🗑️</button></div>`).join('');
+  document.getElementById('admin-banners').innerHTML = banners.map(b => `<div class="admin-item"><span>🎬 ${b.title}</span><button class="btn-red" onclick="delBanner(${b.id})">حذف 🗑️</button></div>`).join('');
   const o = await api('/orders?order=id.desc'), r = await api('/special_requests?order=id.desc');
-  document.getElementById('adata').innerHTML = `<b style="color:#38bdf8">📦 الطلبات (${o.length}):</b><br>${o.map(x => `• ${x.tech_username}: ${x.items} (${x.total} د.ع)`).join('<br>')}<br><br><b style="color:#f59e0b">🔔 طلبات الوكالات (${r.length}):</b><br>${r.map(x => `• ${x.tech_username}: ${x.part_name}`).join('<br>')}`;
+  document.getElementById('adata').innerHTML = `<b style="color:#38bdf8">📦 الطلبات (${o.length}):</b><br>${o.map(x => `• ${x.tech_username}: ${x.items} (${x.total} د.ع)`).join('<br>')}<br><br><b style="color:#f59e0b">🔔 طلبات الوكالات والبوكسات (${r.length}):</b><br>${r.map(x => `• ${x.tech_username}: ${x.part_name}`).join('<br>')}`;
 }
 </script>
 </body>
